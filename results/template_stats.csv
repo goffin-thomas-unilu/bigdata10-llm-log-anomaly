@@ -1,0 +1,30 @@
+event,template,n_blocks,n_anomalous,anomaly_rate
+E1,Adding an already existing block <*>,5,5,1.0
+E2,Verification succeeded for <*>,66054,1652,0.025009840433584642
+E3,Served block <*> to <*>,109992,2890,0.026274638155502218
+E4,Got exception while serving <*> to <*>,103451,2532,0.024475355482305634
+E5,Receiving block <*> src: <*> dest: <*>,460048,13470,0.02927955343790213
+E6,Received block <*> src: <*> dest: <*> of size <*>,4233,2779,0.656508386487125
+E7,writeBlock <*> received exception <*>,2641,2641,1.0
+E8,PacketResponder <*> for block <*> Interrupted <*>,36,36,1.0
+E9,Received block <*> of size <*> from <*>,455075,8497,0.01867164753062682
+E10,PacketResponder <*> Exception <*>,52,52,1.0
+E11,PacketResponder <*> for block <*> terminating <*>,455097,8519,0.018719086260731228
+E12,Exception writing block <*> to mirror <*>,17,17,1.0
+E13,Receiving empty packet for block <*>,380,380,1.0
+E14,Exception in receiveBlock for block <*>,48,48,1.0
+E15,Changing block file offset of block <*> from <*> to <*> meta file offset to <*>,28,28,1.0
+E16,Transmitted block <*> to <*>,4233,2779,0.656508386487125
+E17,Failed to transfer <*> to <*> got <*>,8,8,1.0
+E18,Starting thread to transfer block <*> to <*>,4256,2801,0.6581296992481203
+E19,Reopen Block <*>,4,4,1.0
+E20,Unexpected error trying to delete block <*> BlockInfo not found in volumeMap <*>,4297,4121,0.9590411915289737
+E21,Deleting block <*> file <*>,373421,8323,0.022288516178790158
+E22,BLOCK* NameSystem <*> allocateBlock: <*>,460048,13470,0.02927955343790213
+E23,BLOCK* NameSystem <*> delete: <*> is added to invalidSet of <*>,372085,8275,0.02223954204012524
+E24,BLOCK* Removing block <*> from neededReplications as it does not belong to any file <*>,4,4,1.0
+E25,BLOCK* ask <*> to replicate <*> to <*>,4256,2801,0.6581296992481203
+E26,BLOCK* NameSystem <*> addStoredBlock: blockMap updated: <*> is added to <*> size <*>,455075,8497,0.01867164753062682
+E27,BLOCK* NameSystem <*> addStoredBlock: Redundant addStoredBlock request received for <*> on <*> size <*>,767,764,0.9960886571056062
+E28,BLOCK* NameSystem <*> addStoredBlock: addStoredBlock request received for <*> on <*> size <*> But it does not belong to any file <*>,994,984,0.9899396378269618
+E29,PendingReplicationMonitor timed out block <*>,37,37,1.0

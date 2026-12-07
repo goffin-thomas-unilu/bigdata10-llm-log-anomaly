@@ -1,0 +1,61 @@
+STEP BY STEP - reproduce the whole project
+
+0. Environment
+   python -m venv .venv
+   .venv\Scripts\activate              (Linux/Mac: source .venv/bin/activate)
+   python -m pip install -r requirements.txt
+   Keep the project path SHORT on Windows (long paths break pip installs of jupyter packages).
+
+1. Data
+   python scripts/download_data.py
+   Expected: data/HDFS.log and data/preprocessed/{anomaly_label.csv, Event_occurrence_matrix.csv,
+             Event_traces.csv, HDFS.log_templates.csv}
+   python -m src.pipeline check        # validates the files, prints counts and an example trace
+                                       # expected: 575061 blocks, 16838 anomalous (2.93%)
+
+2. Statistics used by the filter baseline and by the prompt (training split only)
+   python -m src.pipeline stats        # -> results/template_stats.csv, results/lifecycle_stats.csv
+                                       # prints baseline (c): rule "any strong event" (F1 about 0.85)
+
+3. Baseline (a): Isolation Forest alone
+   python -m src.pipeline baseline     # -> results/baseline_isolation_forest.csv
+                                       # 10% filter keeps 90% of anomalies (recall 0.896)
+
+4. LLM backend (Ollama, CPU)
+   ollama pull phi3:3.8b-mini-4k-instruct-q4_K_M
+   ollama pull phi3:3.8b-mini-4k-instruct-q8_0
+
+5. Final evaluation runs (seed 123, development blocks excluded, nested samples)
+   The prompt was developed on runs labelled T2..T7 (seed 42). Their files results/llm_candidates_T*.csv
+   are part of the repository and are needed by --exclude-labels: do not delete them.
+   EXCL=T4,T5,T5_nohints,T5_allevents,T6,T7
+
+   python -m src.pipeline hybrid --label Q4 --n-blocks 100 --seed 123 --exclude-labels $EXCL
+   python -m src.pipeline hybrid --label abl_nohints --n-blocks 100 --seed 123 --exclude-labels $EXCL --no-hints
+   python -m src.pipeline unfiltered --label Q4 --n-blocks 30 --seed 123 --exclude-labels $EXCL
+   python -m src.pipeline hybrid --label Q8 --model phi3:3.8b-mini-4k-instruct-q8_0 --n-blocks 100 --seed 123 --exclude-labels $EXCL
+   (PowerShell: replace $EXCL by the list T4,T5,T5_nohints,T5_allevents,T6,T7)
+   Each 100-block run takes about 20-35 minutes on a laptop CPU; runs resume from the cache if interrupted.
+   Optional: --keep-all-events (ablation), --n-blocks 300 (tighter intervals, about 1 hour for Q4).
+   Inspect mistakes:  python -m src.pipeline errors --label Q4
+
+6. Scalability (Polars)
+   python -m src.pipeline scalability --repeats 3
+
+7. Explanation rating
+   Run the last cells of notebooks/02_llm_hybrid.ipynb (creates results/explanations_rated.csv), then
+   python -m src.pipeline rating_context     # adds lifecycle counters and strong events to each row
+   Fill the "rating" column: correct / partially correct / incorrect (30 rows), then re-run the last cell of notebook 02.
+   An already rated file is never overwritten.
+
+8. Notebooks (VS Code: select the .venv kernel; or python -m nbconvert --to notebook --execute --inplace <file>)
+   Run in this order: 01_baseline, 03_scalability, 02_llm_hybrid.
+   02 reuses the LLM cache of step 5 and must reproduce its numbers; it needs Ollama running.
+
+9. Report
+   report/final_report.md - numbers come from results/metrics.csv.
+
+Notes
+ - results/metrics.csv is updated in place (one row per experiment and metric).
+ - Same machine for Q4 and Q8, other heavy apps closed: runtimes depend on it.
+ - All LLM inference of the reported results ran on CPU (Intel i5-1235U, 15.7 GB RAM).

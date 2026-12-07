@@ -1,0 +1,18 @@
+# Data (downloaded with scripts/download_data.py)
+data/HDFS.log
+data/HDFS_v1.zip
+data/preprocessed/
+data/readme2
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# Models / caches
+*.gguf
+.cache/
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

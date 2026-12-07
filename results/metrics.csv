@@ -1,0 +1,252 @@
+experiment,metric,value,notes
+baseline_if,score_seconds_test,0.629533100000117,
+hybrid_TEST,llm_on_candidates_precision,0.3,n=10
+hybrid_TEST,llm_on_candidates_recall,1.0,n=10
+hybrid_TEST,llm_on_candidates_f1,0.46153846153846156,n=10
+hybrid_TEST,llm_on_candidates_invalid_rate,0.0,n=10
+hybrid_TEST,hybrid_est_precision,0.2821167883211679,extrapolated from sample
+hybrid_TEST,hybrid_est_recall,0.6885391923990499,extrapolated from sample
+hybrid_TEST,hybrid_est_f1,0.40024162927166035,extrapolated from sample
+hybrid_TEST,hybrid_est_sample_tpr,1.0,extrapolated from sample
+hybrid_TEST,hybrid_est_sample_fpr,1.0,extrapolated from sample
+hybrid_TEST,seconds_per_block,23.190603630000076,
+hybrid_TEST,pct_blocks_to_llm,5.0,
+hybrid_TEST,memory_gb,4.089236684,
+hybrid_TEST,est_hours_per_million_lines,16.57377718226503,
+hybrid_TEST,est_usd_per_million_lines,8.286888591132515,assumes 0.5 USD/h
+hybrid_T2,llm_on_candidates_precision,0.2222222222222222,n=10
+hybrid_T2,llm_on_candidates_recall,0.6666666666666666,n=10
+hybrid_T2,llm_on_candidates_f1,0.3333333333333333,n=10
+hybrid_T2,llm_on_candidates_invalid_rate,0.0,n=10
+hybrid_T2,hybrid_est_precision,0.18780715396578537,extrapolated from sample
+hybrid_T2,hybrid_est_recall,0.5975851148060174,extrapolated from sample
+hybrid_T2,hybrid_est_f1,0.2857954276518199,extrapolated from sample
+hybrid_T2,hybrid_est_sample_tpr,0.6666666666666666,extrapolated from sample
+hybrid_T2,hybrid_est_sample_fpr,1.0,extrapolated from sample
+hybrid_T2,seconds_per_block,12.370301299999664,
+hybrid_T2,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_T2,memory_gb,4.089236684,
+hybrid_T2,est_hours_per_million_lines,18.022355390928087,
+hybrid_T2,est_usd_per_million_lines,9.011177695464044,assumes 0.5 USD/h
+hybrid_T3,llm_on_candidates_precision,0.2222222222222222,n=10
+hybrid_T3,llm_on_candidates_recall,0.6666666666666666,n=10
+hybrid_T3,llm_on_candidates_f1,0.3333333333333333,n=10
+hybrid_T3,llm_on_candidates_invalid_rate,0.0,n=10
+hybrid_T3,hybrid_est_precision,0.18780715396578537,extrapolated from sample
+hybrid_T3,hybrid_est_recall,0.5975851148060174,extrapolated from sample
+hybrid_T3,hybrid_est_f1,0.2857954276518199,extrapolated from sample
+hybrid_T3,hybrid_est_sample_tpr,0.6666666666666666,extrapolated from sample
+hybrid_T3,hybrid_est_sample_fpr,1.0,extrapolated from sample
+hybrid_T3,seconds_per_block,14.165111139999862,
+hybrid_T3,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_T3,memory_gb,4.089236684,
+hybrid_T3,est_hours_per_million_lines,20.637223049456278,
+hybrid_T3,est_usd_per_million_lines,10.318611524728139,assumes 0.5 USD/h
+baseline_rule,precision,0.8829686013320647,strong events (train rate>=0.5): 19
+baseline_rule,recall,0.8266033254156769,strong events (train rate>=0.5): 19
+baseline_rule,f1,0.8538567704339826,strong events (train rate>=0.5): 19
+hybrid_T4,llm_on_candidates_precision,0.6666666666666666,n=10
+hybrid_T4,llm_on_candidates_recall,0.6666666666666666,n=10
+hybrid_T4,llm_on_candidates_f1,0.6666666666666666,n=10
+hybrid_T4,llm_on_candidates_invalid_rate,0.0,n=10
+hybrid_T4,hybrid_est_precision,0.6181227880312382,extrapolated from sample
+hybrid_T4,hybrid_est_recall,0.5975851148060174,extrapolated from sample
+hybrid_T4,hybrid_est_f1,0.6076804738832257,extrapolated from sample
+hybrid_T4,hybrid_est_sample_tpr,0.6666666666666666,extrapolated from sample
+hybrid_T4,hybrid_est_sample_fpr,0.14285714285714285,extrapolated from sample
+hybrid_T4,seconds_per_block,9.824946970000202,
+hybrid_T4,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_T4,memory_gb,4.089236684,
+hybrid_T4,est_hours_per_million_lines,14.314015616609964,
+hybrid_T4,est_usd_per_million_lines,7.157007808304982,assumes 0.5 USD/h
+hybrid_T5,llm_on_candidates_precision,0.38461538461538464,n=50
+hybrid_T5,llm_on_candidates_recall,0.7692307692307693,n=50
+hybrid_T5,llm_on_candidates_f1,0.5128205128205128,n=50
+hybrid_T5,llm_on_candidates_invalid_rate,0.0,n=50
+hybrid_T5,hybrid_est_precision,0.3815694277158849,extrapolated from sample
+hybrid_T5,hybrid_est_recall,0.6895212863146355,extrapolated from sample
+hybrid_T5,hybrid_est_f1,0.4912753685016064,extrapolated from sample
+hybrid_T5,hybrid_est_sample_tpr,0.7692307692307693,extrapolated from sample
+hybrid_T5,hybrid_est_sample_fpr,0.43243243243243246,extrapolated from sample
+hybrid_T5,seconds_per_block,8.72216792800009,
+hybrid_T5,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_T5,memory_gb,4.089236684,
+hybrid_T5,est_hours_per_million_lines,12.707371175977482,
+hybrid_T5,est_usd_per_million_lines,6.353685587988741,assumes 0.5 USD/h
+hybrid_T5_nohints,llm_on_candidates_precision,0.2702702702702703,n=50
+hybrid_T5_nohints,llm_on_candidates_recall,0.7692307692307693,n=50
+hybrid_T5_nohints,llm_on_candidates_f1,0.4,n=50
+hybrid_T5_nohints,llm_on_candidates_invalid_rate,0.0,n=50
+hybrid_T5_nohints,hybrid_est_precision,0.26773588767762496,extrapolated from sample
+hybrid_T5_nohints,hybrid_est_recall,0.6895212863146355,extrapolated from sample
+hybrid_T5_nohints,hybrid_est_f1,0.38570532283220965,extrapolated from sample
+hybrid_T5_nohints,hybrid_est_sample_tpr,0.7692307692307693,extrapolated from sample
+hybrid_T5_nohints,hybrid_est_sample_fpr,0.7297297297297297,extrapolated from sample
+hybrid_T5_nohints,seconds_per_block,10.099060029999928,
+hybrid_T5_nohints,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_T5_nohints,memory_gb,4.089236684,
+hybrid_T5_nohints,est_hours_per_million_lines,14.71337233919925,
+hybrid_T5_nohints,est_usd_per_million_lines,7.356686169599625,assumes 0.5 USD/h
+hybrid_T5_allevents,llm_on_candidates_precision,0.25,n=50
+hybrid_T5_allevents,llm_on_candidates_recall,0.7692307692307693,n=50
+hybrid_T5_allevents,llm_on_candidates_f1,0.37735849056603776,n=50
+hybrid_T5_allevents,llm_on_candidates_invalid_rate,0.0,n=50
+hybrid_T5_allevents,hybrid_est_precision,0.24759120398795104,extrapolated from sample
+hybrid_T5_allevents,hybrid_est_recall,0.6895212863146355,extrapolated from sample
+hybrid_T5_allevents,hybrid_est_f1,0.3643520008976453,extrapolated from sample
+hybrid_T5_allevents,hybrid_est_sample_tpr,0.7692307692307693,extrapolated from sample
+hybrid_T5_allevents,hybrid_est_sample_fpr,0.8108108108108109,extrapolated from sample
+hybrid_T5_allevents,seconds_per_block,11.436430292000042,
+hybrid_T5_allevents,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_T5_allevents,memory_gb,4.089236684,
+hybrid_T5_allevents,est_hours_per_million_lines,16.661793931082812,
+hybrid_T5_allevents,est_usd_per_million_lines,8.330896965541406,assumes 0.5 USD/h
+baseline_rule,precision,0.8829686013320647,strong events (train rate>=0.5): 19
+baseline_rule,recall,0.8266033254156769,strong events (train rate>=0.5): 19
+baseline_rule,f1,0.8538567704339826,strong events (train rate>=0.5): 19
+hybrid_T6,llm_on_candidates_precision,1.0,n=50
+hybrid_T6,llm_on_candidates_recall,0.8461538461538461,n=50
+hybrid_T6,llm_on_candidates_f1,0.9166666666666666,n=50
+hybrid_T6,llm_on_candidates_invalid_rate,0.02,n=50
+hybrid_T6,hybrid_est_precision,1.0,extrapolated from sample
+hybrid_T6,hybrid_est_recall,0.758473414946099,extrapolated from sample
+hybrid_T6,hybrid_est_f1,0.8626498512851818,extrapolated from sample
+hybrid_T6,hybrid_est_sample_tpr,0.8461538461538461,extrapolated from sample
+hybrid_T6,hybrid_est_sample_fpr,0.0,extrapolated from sample
+hybrid_T6,seconds_per_block,11.701601339999762,
+hybrid_T6,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_T6,memory_gb,4.089236684,
+hybrid_T6,est_hours_per_million_lines,17.0481229905404,
+hybrid_T6,est_usd_per_million_lines,8.5240614952702,assumes 0.5 USD/h
+hybrid_T7,llm_on_candidates_precision,0.9166666666666666,n=50
+hybrid_T7,llm_on_candidates_recall,0.9166666666666666,n=50
+hybrid_T7,llm_on_candidates_f1,0.9166666666666666,n=50
+hybrid_T7,llm_on_candidates_invalid_rate,0.0,n=50
+hybrid_T7,hybrid_est_precision,0.9235591595371746,extrapolated from sample
+hybrid_T7,hybrid_est_recall,0.8216795328582739,extrapolated from sample
+hybrid_T7,hybrid_est_f1,0.8696456961241099,extrapolated from sample
+hybrid_T7,hybrid_est_sample_tpr,0.9166666666666666,extrapolated from sample
+hybrid_T7,hybrid_est_sample_fpr,0.02631578947368421,extrapolated from sample
+hybrid_T7,seconds_per_block,12.817400541999378,
+hybrid_T7,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_T7,memory_gb,4.089236684,
+hybrid_T7,est_hours_per_million_lines,18.673736569035178,
+hybrid_T7,est_usd_per_million_lines,9.336868284517589,assumes 0.5 USD/h
+hybrid_Q4_n100,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_Q4_n100,memory_gb,4.089236684,
+hybrid_Q4_n100,est_hours_per_million_lines,17.090556783057174,
+hybrid_Q4_n100,est_usd_per_million_lines,8.545278391528587,assumes 0.5 USD/h
+hybrid_abl_nohints_n100,llm_on_candidates_precision,0.2638888888888889,n=100
+hybrid_abl_nohints_n100,llm_on_candidates_recall,0.8260869565217391,n=100
+hybrid_abl_nohints_n100,llm_on_candidates_f1,0.4,n=100
+hybrid_abl_nohints_n100,llm_on_candidates_invalid_rate,0.0,n=100
+hybrid_abl_nohints_n100,hybrid_est_precision,0.29392459812099214,extrapolated from sample
+hybrid_abl_nohints_n100,hybrid_est_recall,0.7404859031291955,extrapolated from sample
+hybrid_abl_nohints_n100,hybrid_est_f1,0.42081363487408663,extrapolated from sample
+hybrid_abl_nohints_n100,hybrid_est_sample_tpr,0.8260869565217391,extrapolated from sample
+hybrid_abl_nohints_n100,hybrid_est_sample_fpr,0.6883116883116883,extrapolated from sample
+hybrid_abl_nohints_n100,seconds_per_block,13.356517393999239,
+hybrid_abl_nohints_n100,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_abl_nohints_n100,memory_gb,4.089236684,
+hybrid_abl_nohints_n100,est_hours_per_million_lines,19.45917867495867,
+hybrid_abl_nohints_n100,est_usd_per_million_lines,9.729589337479336,assumes 0.5 USD/h
+unfiltered_Q4_n30,est_usd_per_million_lines,57.0043253878571,assumes 0.5 USD/h
+hybrid_Q8_n100,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_Q8_n100,memory_gb,5.757227498,
+hybrid_Q8_n100,est_hours_per_million_lines,22.83583941050111,
+hybrid_Q8_n100,est_usd_per_million_lines,11.417919705250554,assumes 0.5 USD/h
+baseline_if,fit_seconds,1.962952400004724,
+baseline_if@0.01,precision,0.9910344827586207,
+baseline_if@0.01,recall,0.4266627078384798,
+baseline_if@0.01,f1,0.5965130759651308,
+baseline_if@0.02,precision,0.8280777537796976,
+baseline_if@0.02,recall,0.5691805225653207,
+baseline_if@0.02,f1,0.674643674115784,
+baseline_if@0.03,precision,0.5022200296003947,
+baseline_if@0.03,recall,0.6045130641330166,
+baseline_if@0.03,f1,0.5486391808137968,
+baseline_if@0.05,precision,0.2821167883211679,
+baseline_if@0.05,recall,0.6885391923990499,
+baseline_if@0.05,f1,0.40024162927166035,
+baseline_if@0.075,precision,0.22399009146341464,
+baseline_if@0.075,recall,0.6980403800475059,
+baseline_if@0.075,f1,0.3391517599538373,
+baseline_if@0.1,precision,0.25752793653501665,
+baseline_if@0.1,recall,0.8963776722090261,
+baseline_if@0.1,f1,0.40010602345769003,
+baseline_if@0.15,precision,0.17047608429033337,
+baseline_if@0.15,recall,0.9079572446555819,
+baseline_if@0.15,f1,0.28705528958978693,
+baseline_if@0.2,precision,0.0801214192791368,
+baseline_if@0.2,recall,0.9326009501187649,
+baseline_if@0.2,f1,0.14756524394540885,
+scalability_0.1,seconds_best,0.21427569999650586,polars
+scalability_0.1,lines_per_sec,5215533.072663973,polars
+scalability_0.5,seconds_best,0.7873725999961607,polars
+scalability_0.5,lines_per_sec,7096784.927526366,polars
+scalability_1,seconds_best,1.2709912999998778,polars
+scalability_1,lines_per_sec,8792844.608771967,polars
+scalability_if_0.1,fit_seconds,0.4047075000125915,
+scalability_if_0.5,fit_seconds,0.5033426000009058,
+scalability_if_1,fit_seconds,0.6873835000005784,
+hybrid_Q4_n100,llm_on_candidates_precision,1.0,n=100
+hybrid_Q4_n100,llm_on_candidates_recall,0.7391304347826086,n=100
+hybrid_Q4_n100,llm_on_candidates_f1,0.85,n=100
+hybrid_Q4_n100,llm_on_candidates_invalid_rate,0.0,n=100
+hybrid_Q4_n100,hybrid_est_precision,1.0,extrapolated from sample
+hybrid_Q4_n100,hybrid_est_recall,0.6625400185892801,extrapolated from sample
+hybrid_Q4_n100,hybrid_est_f1,0.7970214384992274,extrapolated from sample
+hybrid_Q4_n100,hybrid_est_sample_tpr,0.7391304347826086,extrapolated from sample
+hybrid_Q4_n100,hybrid_est_sample_fpr,0.0,extrapolated from sample
+hybrid_Q4_n100,seconds_per_block,11.730727322000893,
+hybrid_Q8_n100,llm_on_candidates_precision,1.0,n=100
+hybrid_Q8_n100,llm_on_candidates_recall,0.7391304347826086,n=100
+hybrid_Q8_n100,llm_on_candidates_f1,0.85,n=100
+hybrid_Q8_n100,llm_on_candidates_invalid_rate,0.0,n=100
+hybrid_Q8_n100,hybrid_est_precision,1.0,extrapolated from sample
+hybrid_Q8_n100,hybrid_est_recall,0.6625400185892801,extrapolated from sample
+hybrid_Q8_n100,hybrid_est_f1,0.7970214384992274,extrapolated from sample
+hybrid_Q8_n100,hybrid_est_sample_tpr,0.7391304347826086,extrapolated from sample
+hybrid_Q8_n100,hybrid_est_sample_fpr,0.0,extrapolated from sample
+hybrid_Q8_n100,seconds_per_block,15.67421171199967,
+unfiltered_Q4_n30,precision,0.0,n=30 random blocks
+unfiltered_Q4_n30,recall,0.0,n=30 random blocks
+unfiltered_Q4_n30,f1,0.0,n=30 random blocks
+unfiltered_Q4_n30,invalid_rate,0.0,n=30 random blocks
+unfiltered_Q4_n30,seconds_per_block,7.976242836665673,
+unfiltered_Q4_n30,est_hours_per_million_lines,114.0086507757142,
+hybrid_Q4_n300,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_Q4_n300,est_hours_per_million_lines,16.63666417907555,
+hybrid_Q4_n300,est_usd_per_million_lines,8.318332089537774,assumes 0.5 USD/h
+hybrid_Q8_n300,pct_blocks_to_llm,10.192760818342274,requested top_frac=0.1
+hybrid_Q8_n300,est_hours_per_million_lines,23.430305527725423,
+hybrid_Q8_n300,est_usd_per_million_lines,11.715152763862712,assumes 0.5 USD/h
+unfiltered_Q4_n100,est_usd_per_million_lines,60.80447239755635,assumes 0.5 USD/h
+hybrid_Q4_n300,memory_gb,4.089236684,
+hybrid_Q4_n300,llm_on_candidates_precision,0.9857142857142858,n=300
+hybrid_Q4_n300,llm_on_candidates_recall,0.8414634146341463,n=300
+hybrid_Q4_n300,llm_on_candidates_f1,0.9078947368421053,n=300
+hybrid_Q4_n300,llm_on_candidates_invalid_rate,0.0,n=300
+hybrid_Q4_n300,hybrid_est_precision,0.9845263986799846,extrapolated from sample
+hybrid_Q4_n300,hybrid_est_recall,0.7542690168588148,extrapolated from sample
+hybrid_Q4_n300,hybrid_est_f1,0.8541519630977323,extrapolated from sample
+hybrid_Q4_n300,hybrid_est_sample_tpr,0.8414634146341463,extrapolated from sample
+hybrid_Q4_n300,hybrid_est_sample_fpr,0.0045871559633027525,extrapolated from sample
+hybrid_Q4_n300,seconds_per_block,11.419181569667076,
+hybrid_Q8_n300,llm_on_candidates_precision,0.9855072463768116,n=300
+hybrid_Q8_n300,llm_on_candidates_recall,0.8292682926829268,n=300
+hybrid_Q8_n300,llm_on_candidates_f1,0.9006622516556292,n=300
+hybrid_Q8_n300,llm_on_candidates_invalid_rate,0.0,n=300
+hybrid_Q8_n300,hybrid_est_precision,0.984302417750711,extrapolated from sample
+hybrid_Q8_n300,hybrid_est_recall,0.7433375818318753,extrapolated from sample
+hybrid_Q8_n300,hybrid_est_f1,0.8470155578463797,extrapolated from sample
+hybrid_Q8_n300,hybrid_est_sample_tpr,0.8292682926829268,extrapolated from sample
+hybrid_Q8_n300,hybrid_est_sample_fpr,0.0045871559633027525,extrapolated from sample
+hybrid_Q8_n300,seconds_per_block,16.08224522500027,
+unfiltered_Q4_n100,precision,0.0,n=100 random blocks
+unfiltered_Q4_n100,recall,0.0,n=100 random blocks
+unfiltered_Q4_n100,f1,0.0,n=100 random blocks
+unfiltered_Q4_n100,invalid_rate,0.0,n=100 random blocks
+unfiltered_Q4_n100,seconds_per_block,8.507972580999194,
+unfiltered_Q4_n100,est_hours_per_million_lines,121.6089447951127,
+hybrid_Q8_n300,memory_gb,5.757227498,

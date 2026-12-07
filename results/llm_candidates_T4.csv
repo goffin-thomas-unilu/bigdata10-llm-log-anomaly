@@ -1,0 +1,11 @@
+BlockId,verdict,explanation,seconds,n_events,prompt_hash
+blk_-3768660671303210170,anomalous,Three replicas received; one exception in writeBlock.,33.59975769999983,13,c22b0d06
+blk_8775539960927727146,anomalous,Unexpected error in block deletion; only one replica received.,10.86257950000072,14,c22b0d06
+blk_-5178598209662500720,normal,Complete lifecycle with 3 replicas stored; no error-type event.,9.750605299999734,13,c22b0d06
+blk_-1265148826110067632,normal,Complete lifecycle with 3 replicas stored; no error-type event.,5.023848900000303,13,c22b0d06
+blk_5854585567664804342,normal,Complete lifecycle with 3 replicas stored; no error-type event.,5.023451700000805,13,c22b0d06
+blk_4764362935321101162,anomalous,writeBlock exception; only one replica received.,6.89668040000106,4,c22b0d06
+blk_8733414572438386825,normal,Block allocation and reception; no anomalies.,7.071557400000529,2,c22b0d06
+blk_-2850114812472346565,normal,Complete lifecycle with 3 replicas stored; no error-type event.,10.01442279999901,13,c22b0d06
+blk_-8673828684708200940,normal,Complete lifecycle with 3 replicas stored; no error-type event.,5.027437599999757,13,c22b0d06
+blk_-2713005770826991567,normal,Complete lifecycle with 3 replicas stored; no error-type event.,4.979128400000263,13,c22b0d06

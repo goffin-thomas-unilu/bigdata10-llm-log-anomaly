@@ -1,0 +1,11 @@
+BlockId,verdict,explanation,seconds,n_events
+blk_-1325431855738466321,anomalous,"Multiple write failures, interrupted responder, multiple deletions, and incomplete lifecycle with only one replica started.",46.550645799999984,30
+blk_1035309380420534054,anomalous,,15.426135200001227,31
+blk_-2481715385212746926,anomalous,,11.561659200000577,31
+blk_902054593369745540,anomalous,,24.03774930000145,31
+blk_4977456674641201603,anomalous,,20.841687199999797,31
+blk_-8116447136412710999,anomalous,"Multiple write failures, interrupted responder, multiple deletions, and exceptions during serving indicate a disrupted lifecycle and potential data loss.",15.379737500001283,29
+blk_1764778305016226411,anomalous,,20.628310899999633,31
+blk_-1703590667376894221,anomalous,,23.92396749999898,30
+blk_2737300285716600009,anomalous,"Multiple replicas started but one was deleted, and there were exceptions during serving and replication, indicating a failed lifecycle.",30.5488637999988,38
+blk_3372380214795241851,anomalous,,23.007279899999048,31

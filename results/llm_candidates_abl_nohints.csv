@@ -1,0 +1,101 @@
+BlockId,verdict,explanation,seconds,n_events,prompt_hash
+blk_-5169741178324257256,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",37.551585000008345,27,6c42e441
+blk_6856524624432597588,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,12.025505600002361,14,6c42e441
+blk_-4275491169391175850,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,13.65150540000468,27,6c42e441
+blk_8411007229983513574,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,14.241852599996491,21,6c42e441
+blk_8116153349204948534,anomalous,Incomplete: block was allocated and received once but never acknowledged or stored.,8.732104800001252,2,6c42e441
+blk_8505102527239242818,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,13.764180099999066,20,6c42e441
+blk_535304395077682463,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,11.952430099991034,14,6c42e441
+blk_6043307701322415890,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,5.172519999992801,14,6c42e441
+blk_3668835822432275523,anomalous,Exception during serving; block deleted but not stored.,13.566712600004394,31,6c42e441
+blk_8292543384161134658,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,14.216949199995724,24,6c42e441
+blk_4071904060363520692,anomalous,Exception during serving; block deleted but not stored.,14.062317700008862,25,6c42e441
+blk_7771154307013959700,anomalous,Exception during serving; block was deleted but verification succeeded.,10.75521160000062,25,6c42e441
+blk_5093887657697742477,anomalous,writeBlock exception during the write; no replica was stored.,8.96162909999839,4,6c42e441
+blk_5742189620127639985,anomalous,"Strong event: block added to invalidSet and deleted, but not stored.",15.49544660000538,22,6c42e441
+blk_-6639604693266567529,anomalous,"Multiple anomalies: exception during serving, incomplete replication, and deletion of an invalid block.",19.41386830000556,41,6c42e441
+blk_9071915779138576986,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",14.866132499999367,25,6c42e441
+blk_1389798673928887479,anomalous,Exception during serving; block marked for deletion but not removed.,14.018673400001717,31,6c42e441
+blk_8839363802248701955,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,12.062297500000568,14,6c42e441
+blk_-1706301137830761519,anomalous,Exception during serving; block deleted from invalidSet.,13.285717699996894,31,6c42e441
+blk_1027071402116268102,anomalous,Exception during serving; block marked for deletion but not removed.,10.56504029998905,31,6c42e441
+blk_-8604067289023467889,anomalous,Exception during serving; block deleted from invalidSet.,4.591918299993267,31,6c42e441
+blk_-3819782846327681960,anomalous,Exception during serving; block deleted from invalidSet.,4.642130399995949,31,6c42e441
+blk_-4321363932347991112,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",15.102175899999565,25,6c42e441
+blk_-2450816713543064950,anomalous,Exception during serving; block was deleted but not stored.,13.803533100013738,29,6c42e441
+blk_8178389784373568330,anomalous,Exception during serving; block marked for deletion but not removed.,13.863769100003992,31,6c42e441
+blk_-4347214337535871213,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,12.146074600008433,15,6c42e441
+blk_-2300632971229291267,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,12.056391600010102,14,6c42e441
+blk_7069415986046104104,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",14.779453799987095,25,6c42e441
+blk_-7872935846464595542,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.332423799991375,25,6c42e441
+blk_-7584459299286870443,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,16.546506099999533,27,6c42e441
+blk_-2483765552136360517,anomalous,Strong event: block deletion request for a non-existent block.,14.490428299992345,27,6c42e441
+blk_-5200066313443923375,normal,All lifecycle counts are complete (4 stored replicas) and no error event appears.,14.31750920000195,19,6c42e441
+blk_-2802496224989912014,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,15.32226419998915,21,6c42e441
+blk_3313069360236568063,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,12.188437200005865,14,6c42e441
+blk_1438589823355896281,anomalous,Exception during serving; block marked for deletion but not removed.,13.754152000008617,31,6c42e441
+blk_1558192129233782487,anomalous,"Multiple replicas stored, but exception during serving; block marked as invalid.",17.218378999998095,29,6c42e441
+blk_1070744829220574325,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,16.448965799994767,27,6c42e441
+blk_6803106561951221021,anomalous,Exception during serving; block marked for deletion but not removed.,13.835093800007598,31,6c42e441
+blk_-3540265380672568059,normal,"Block lifecycle is complete with all stages accounted for, including replication.",14.88102980000258,21,6c42e441
+blk_5803845917815098600,anomalous,Exception during serving; block deleted from invalidSet.,13.45472609999706,32,6c42e441
+blk_-969695139175669657,normal,"Block lifecycle is complete with all stages accounted for, including replication.",14.801684600010049,21,6c42e441
+blk_8462033845925688813,anomalous,Exception during serving; block marked for deletion but not removed.,13.827450799988583,31,6c42e441
+blk_-4647910886408073417,anomalous,Exception during serving; block deleted from invalidSet.,4.638708099999349,31,6c42e441
+blk_5806877927898054070,anomalous,Incomplete: block was allocated and received once but never acknowledged or stored.,8.719419200002449,2,6c42e441
+blk_7011437493054291590,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,15.302199699988705,20,6c42e441
+blk_-7930833582719029867,anomalous,Multiple exceptions during serving; block deletion marked invalid.,14.290645399989444,36,6c42e441
+blk_-3082182944407222800,anomalous,Exception during serving; block deleted from invalidSet.,13.610181999989436,31,6c42e441
+blk_-592400576595379683,normal,All lifecycle counts are complete (4 stored replicas) and no error event appears.,14.39583799999673,19,6c42e441
+blk_5657035066412004373,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",14.931927499987069,32,6c42e441
+blk_1933093791979548604,anomalous,Exception during serving; block deleted from invalidSet.,13.612209899991285,31,6c42e441
+blk_6034594707503830727,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,13.806497799989302,20,6c42e441
+blk_-873773406297925317,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",14.608163400000194,25,6c42e441
+blk_-8584168789372218344,anomalous,Exception during serving; block marked for deletion but not removed.,13.88618359999964,31,6c42e441
+blk_-8278419074508330341,anomalous,Exception during serving; block deleted but not stored.,10.026513799995882,31,6c42e441
+blk_-2061030695059053489,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,12.07873570000811,14,6c42e441
+blk_-6300917644989535621,anomalous,writeBlock exception during the write; no replica was stored.,8.843173000001116,4,6c42e441
+blk_7521747042000857457,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,14.933781699990504,25,6c42e441
+blk_-3940003847076521430,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.329433899998548,25,6c42e441
+blk_-2839716305351889831,anomalous,Exception during serving; multiple deletions without replica storage.,14.441174699997646,38,6c42e441
+blk_-677107275224851748,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,12.018572600005427,14,6c42e441
+blk_-6781787835848441277,anomalous,Incomplete: block was allocated and received once but never acknowledged or stored.,8.77186090000032,2,6c42e441
+blk_-3893687902873251605,anomalous,Exception during serving; block deleted but not stored.,13.546902200003387,31,6c42e441
+blk_6454699620119080755,normal,"Block lifecycle is complete with all stages accounted for, including replication.",14.769563300011214,21,6c42e441
+blk_-1945616119157468300,anomalous,writeBlock exception during the write; no replica was stored.,8.716976700001396,4,6c42e441
+blk_6733725894073150811,anomalous,Exception during serving; block deleted but not stored.,14.149684100004379,38,6c42e441
+blk_-1277197068832649891,anomalous,writeBlock exception during the write; no replica was stored.,9.360974800001713,4,6c42e441
+blk_458603401490380892,anomalous,Multiple exceptions and deletions without replication.,14.873362999991514,37,6c42e441
+blk_-300410193948835549,anomalous,Exception during serving; block deleted from invalidSet.,13.586694999990868,31,6c42e441
+blk_2432839136310466932,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",15.525928499992006,25,6c42e441
+blk_3847514641403340199,anomalous,Exception during serving; block marked for deletion but not removed.,14.32559960000799,31,6c42e441
+blk_3374227455545153867,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",15.029132199997548,25,6c42e441
+blk_-6260602258895592430,anomalous,Multiple exceptions during serving; block deletion from invalid set.,65.20168460000423,35,6c42e441
+blk_2218650171184731077,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",15.940190199995413,25,6c42e441
+blk_-7554648116538102646,anomalous,Exception during serving; block marked for deletion but not removed.,14.480099499996868,31,6c42e441
+blk_589947545260627402,anomalous,Exception during serving; block deleted from invalidSet.,4.959660000007716,31,6c42e441
+blk_1419921474512205955,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,15.526055200010887,25,6c42e441
+blk_8801062673116411807,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,12.775259100002586,20,6c42e441
+blk_-1273581694696546277,anomalous,Exception during serving; block deleted but not stored.,12.348724199997378,30,6c42e441
+blk_-2453385733287325730,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",13.65083689999301,25,6c42e441
+blk_-7237772911513297976,normal,All lifecycle counts are complete (3 stored replicas) and verification succeeded.,11.207471299989265,14,6c42e441
+blk_4557554007705642436,anomalous,Exception during serving; block deleted but not stored.,12.335455700012972,30,6c42e441
+blk_6399521170858223916,anomalous,Exception during serving; block deleted from invalidSet.,12.110881199987489,31,6c42e441
+blk_3895851306761917273,anomalous,Exception during serving; block marked for deletion but not removed.,4.951617800004897,31,6c42e441
+blk_-2741164908000563122,anomalous,Exception during serving; block marked for deletion but not removed.,4.921433399998932,31,6c42e441
+blk_-6642203280329755888,anomalous,Exception during serving; block deleted but not stored.,11.887991600000532,30,6c42e441
+blk_8874770445720943886,anomalous,Unexpected error during block deletion; BlockInfo not found in volumeMap.,13.102277699988917,20,6c42e441
+blk_-4463092476901756097,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",13.972202799996012,25,6c42e441
+blk_-7782907618710042333,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.877224299998488,21,6c42e441
+blk_-7571492020523929240,anomalous,"Multiple anomalies: block deletion error, replication request, and unexpected error.",16.67187780000677,29,6c42e441
+blk_-2344369964997874586,anomalous,Exception during serving; block marked for deletion but not removed.,13.593157600000268,32,6c42e441
+blk_8467271037455357307,anomalous,Exception during serving; multiple deletions without storage.,12.387693600001512,35,6c42e441
+blk_8691662935882023985,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,14.881498000002466,27,6c42e441
+blk_2433693799895601465,anomalous,Multiple exceptions during serving; block deletion from invalid set.,12.340444200002821,35,6c42e441
+blk_-4587366287985357397,anomalous,writeBlock exception during the write; no replica was stored.,8.257164900001953,4,6c42e441
+blk_8079631374570122852,anomalous,Exception during serving; multiple deletions without storage.,11.8593000999972,35,6c42e441
+blk_4160328598266384329,anomalous,"Deletion of block added to invalidSet, indicating a failed deletion attempt.",13.597322899993742,25,6c42e441
+blk_-1436419295646776390,normal,All lifecycle counts are complete (9 stored replicas) and no error event appears.,13.857072800004971,37,6c42e441
+blk_2419817962643184583,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,14.752611599993543,26,6c42e441
+blk_4623494345996340260,anomalous,Exception during serving; block marked for deletion but not removed.,12.657912700000452,31,6c42e441
+blk_921684603747848509,anomalous,Exception during serving; block deleted from invalidSet.,4.650399799997103,31,6c42e441

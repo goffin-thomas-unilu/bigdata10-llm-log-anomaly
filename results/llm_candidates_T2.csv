@@ -1,0 +1,11 @@
+BlockId,verdict,explanation,seconds,n_events
+blk_-3768660671303210170,anomalous,Exception while serving and block added to invalidSet; incomplete lifecycle.,37.126880699999674,25
+blk_8775539960927727146,anomalous,Unexpected error in deletion; block not found in volumeMap.,11.791424799999731,20
+blk_-5178598209662500720,anomalous,Exception while serving and block added to invalidSet; incomplete lifecycle.,12.520607300000847,25
+blk_-1265148826110067632,anomalous,Exception while serving and block added to invalidSet; deletion not confirmed.,5.029068199999529,25
+blk_5854585567664804342,anomalous,Exceptions in serving and deletion; incomplete replication.,12.13121819999833,32
+blk_4764362935321101162,anomalous,writeBlock exception; only one replica received.,6.497816600000078,4
+blk_8733414572438386825,normal,Block allocation and reception; no anomalies detected.,6.51494509999975,2
+blk_-2850114812472346565,anomalous,Exceptions in serving and deletion; multiple replicas affected.,11.91652200000135,31
+blk_-8673828684708200940,anomalous,Exception during serving and block added to invalidSet; incomplete replication.,12.665203699998528,30
+blk_-2713005770826991567,anomalous,Exception while serving and block added to invalidSet; deletion not confirmed.,7.509326399998827,30

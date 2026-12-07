@@ -1,0 +1,51 @@
+BlockId,verdict,explanation,seconds,n_events,prompt_hash
+blk_-8694633267506886891,anomalous,Exception during serving and deletion; incomplete lifecycle.,36.03385010000056,25,c7f11f6d
+blk_5457328957651048987,anomalous,Exception during serving and deletion; block not stored properly.,12.572595600000568,25,c7f11f6d
+blk_-5175412865510306919,anomalous,Exception during serving and deletion; incomplete lifecycle.,9.717763399999967,25,c7f11f6d
+blk_3378503945337641947,normal,Block allocation and reception; no anomalies.,6.8256736000003,2,c7f11f6d
+blk_-851029034584656837,anomalous,Exception in serving and deletion; incomplete lifecycle.,10.912734400000772,31,c7f11f6d
+blk_-4417218360776586701,anomalous,Exception during serving and deletion; multiple replicas served.,7.645964299999832,31,c7f11f6d
+blk_-3598825932051324056,anomalous,Deletion error and incomplete replication; only one replica received.,12.32696390000092,21,c7f11f6d
+blk_-2006455661044570554,anomalous,,13.081877199998416,33,c7f11f6d
+blk_7133863357671553510,anomalous,Deletion and replication anomalies; multiple deletions.,14.206598499999018,39,c7f11f6d
+blk_4617741258756975015,anomalous,Exception during serving and deletion; incomplete lifecycle.,12.172249100000045,25,c7f11f6d
+blk_3238949950559402016,normal,Block allocation and reception; no anomalies.,7.1524654000004375,2,c7f11f6d
+blk_2133947567659015828,anomalous,Exception during serving and deletion; incomplete lifecycle.,12.402983800000584,25,c7f11f6d
+blk_-7637183366595444778,normal,Complete lifecycle with 3 replicas stored; verification succeeded.,9.447458500000721,14,c7f11f6d
+blk_-5552198950251170428,anomalous,Exception during serving and deletion; incomplete lifecycle.,12.004111099999136,25,c7f11f6d
+blk_7357650254201990153,anomalous,Exception during serving and deletion; multiple replicas served.,11.5825205000001,31,c7f11f6d
+blk_-2089498769839929532,anomalous,Deletion error and multiple replicas; verification success.,11.607527899999695,24,c7f11f6d
+blk_-2342221385167448423,anomalous,Exception during serving; deletion of block from invalid set.,11.685238800000661,36,c7f11f6d
+blk_-8400735586238558932,normal,Complete lifecycle with 3 replicas stored; verification succeeded.,9.11319199999889,14,c7f11f6d
+blk_6571332664694652693,anomalous,Exception during serving and deletion; incomplete lifecycle.,11.533528500000102,25,c7f11f6d
+blk_-7633289289146466617,normal,Complete lifecycle with 3 replicas stored; verification succeeded.,9.319777199998498,14,c7f11f6d
+blk_189392796392333093,anomalous,,13.402423999999883,27,c7f11f6d
+blk_-329560443316639714,anomalous,Deletion and replication anomalies; multiple deletions.,14.037333300000682,39,c7f11f6d
+blk_7435086014873918364,anomalous,Exception during serving and deletion; incomplete lifecycle.,12.199553300000844,25,c7f11f6d
+blk_-4888640165605517627,anomalous,Exception during serving and deletion; incomplete lifecycle.,12.247595700000602,25,c7f11f6d
+blk_-3060590681984234351,anomalous,writeBlock exception; only one replica allocated.,6.819491099999141,4,c7f11f6d
+blk_216893699810950915,anomalous,Exception during serving and deletion; incomplete lifecycle.,11.740397000001394,25,c7f11f6d
+blk_-8242916321495438441,anomalous,Exception during serving and deletion; incomplete lifecycle.,7.8597902999990765,25,c7f11f6d
+blk_6370014559249768708,anomalous,Exception in serving and deletion; incomplete lifecycle.,11.429674199998772,35,c7f11f6d
+blk_8006091905049689970,anomalous,"writeBlock exception, interrupted PacketResponder, and deletion anomaly.",12.006445299999541,29,c7f11f6d
+blk_-8438136346815037759,anomalous,Exception in serving and deletion; incomplete lifecycle.,12.027247400001215,31,c7f11f6d
+blk_-2846811726085224275,anomalous,Deletion error and incomplete replication; only one replica received.,12.363583299998936,21,c7f11f6d
+blk_7399490341178658369,anomalous,Unexpected error in deletion; only one replica received.,12.485013499999695,27,c7f11f6d
+blk_-521695056577081678,normal,Block allocation and reception; no anomalies.,6.78265459999966,2,c7f11f6d
+blk_-66747139957861007,normal,Complete lifecycle with 3 replicas stored; verification succeeded.,9.527536400000827,14,c7f11f6d
+blk_8539390646071970735,anomalous,Unexpected error in deletion; multiple verification and deletion events.,14.087106300001324,25,c7f11f6d
+blk_6544697290241559546,normal,Complete lifecycle with 3 replicas stored; verification succeeded.,9.650884399999995,14,c7f11f6d
+blk_39923048143080150,anomalous,Exception during serving and deletion; incomplete lifecycle.,12.673121300000275,25,c7f11f6d
+blk_-8974044961626280661,anomalous,Exception during serving and deletion; incomplete lifecycle.,12.235586099999637,25,c7f11f6d
+blk_-7446208269200617587,anomalous,Exception in serving and deletion; incomplete lifecycle.,11.897191399999429,31,c7f11f6d
+blk_1096315780891680886,anomalous,Exception in serving and deletion; incomplete lifecycle.,4.83806100000038,31,c7f11f6d
+blk_2990318382206736256,normal,Complete lifecycle with 3 replicas stored; verification succeeded.,10.236815099999149,14,c7f11f6d
+blk_3300189061705729264,anomalous,Exception during serving and deletion; incomplete lifecycle.,11.907098900001074,25,c7f11f6d
+blk_1853362000711586763,anomalous,,11.958639099999345,37,c7f11f6d
+blk_3250222548907326311,anomalous,,12.302752999999939,32,c7f11f6d
+blk_7975902979795732677,normal,Complete lifecycle with 3 replicas stored; verification succeeded.,9.098079900000812,14,c7f11f6d
+blk_-2047689267608347182,anomalous,Exception in serving and deletion; incomplete lifecycle.,11.051216699999713,31,c7f11f6d
+blk_6857007767713340964,anomalous,Unexpected deletion error; only one replica received.,13.445169500000702,28,c7f11f6d
+blk_8873779054322077423,anomalous,writeBlock exception; only one replica allocated.,6.737361699999383,4,c7f11f6d
+blk_7866977718619159474,anomalous,Unexpected error in block deletion; only one replica received.,11.276282200000423,20,c7f11f6d
+blk_4103618097516772561,anomalous,,12.152334800000972,32,c7f11f6d

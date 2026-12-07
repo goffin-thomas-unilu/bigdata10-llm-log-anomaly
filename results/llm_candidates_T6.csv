@@ -1,0 +1,51 @@
+BlockId,verdict,explanation,seconds,n_events,prompt_hash
+blk_-8694633267506886891,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,55.73940829999992,13,f5911711
+blk_5457328957651048987,anomalous,,13.361234799998783,15,f5911711
+blk_-5175412865510306919,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.671579800000472,13,f5911711
+blk_3378503945337641947,anomalous,Incomplete: block was allocated and received once but never acknowledged or stored.,9.075694800001656,2,f5911711
+blk_-851029034584656837,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.283727199999703,13,f5911711
+blk_-4417218360776586701,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.81203529999766,13,f5911711
+blk_-3598825932051324056,normal,,15.51771970000118,20,f5911711
+blk_-2006455661044570554,anomalous,,15.000861700002133,15,f5911711
+blk_7133863357671553510,invalid,"{""verdict"": ""normal"", ""explan agent, the block lifecycle is complete with all expected events occurring. The block was allocated, received, and stored with the correct number of replicas, and there are no anomalous events reported. The block's lifecycle appears to be normal. The block was allocated ",34.12158999999883,27,f5911711
+blk_4617741258756975015,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.07239269999991,13,f5911711
+blk_3238949950559402016,anomalous,Incomplete: block was allocated and received once but never acknowledged or stored.,9.047569899998052,2,f5911711
+blk_2133947567659015828,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.915780799998174,13,f5911711
+blk_-7637183366595444778,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,6.188217499999155,13,f5911711
+blk_-5552198950251170428,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,10.381094100001064,13,f5911711
+blk_7357650254201990153,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.834770400000707,13,f5911711
+blk_-2089498769839929532,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,10.233791200000269,13,f5911711
+blk_-2342221385167448423,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,10.335271799998736,13,f5911711
+blk_-8400735586238558932,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,10.403263600001083,13,f5911711
+blk_6571332664694652693,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.811522199997853,13,f5911711
+blk_-7633289289146466617,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.972438799999509,13,f5911711
+blk_189392796392333093,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,6.447663199996896,13,f5911711
+blk_-329560443316639714,normal,,16.500122899997223,27,f5911711
+blk_7435086014873918364,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,13.437745499999437,13,f5911711
+blk_-4888640165605517627,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.115280800000619,13,f5911711
+blk_-3060590681984234351,anomalous,,9.938138900000922,4,f5911711
+blk_216893699810950915,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.994733700001234,13,f5911711
+blk_-8242916321495438441,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.890999700000975,13,f5911711
+blk_6370014559249768708,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,10.972413600000436,13,f5911711
+blk_8006091905049689970,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,10.566335200001049,13,f5911711
+blk_-8438136346815037759,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.823349199999939,13,f5911711
+blk_-2846811726085224275,normal,,15.294928899998922,20,f5911711
+blk_7399490341178658369,anomalous,,12.571679899996525,14,f5911711
+blk_-521695056577081678,anomalous,Incomplete: block was allocated and received once but never acknowledged or stored.,9.187212900000304,2,f5911711
+blk_-66747139957861007,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.976232000000891,13,f5911711
+blk_8539390646071970735,anomalous,,12.254252300001099,14,f5911711
+blk_6544697290241559546,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.22971089999919,13,f5911711
+blk_39923048143080150,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.822336899997026,13,f5911711
+blk_-8974044961626280661,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,9.973486099999718,13,f5911711
+blk_-7446208269200617587,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.8571787999972,13,f5911711
+blk_1096315780891680886,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.803784800002177,13,f5911711
+blk_2990318382206736256,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,9.980579499999294,13,f5911711
+blk_3300189061705729264,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,10.400598799998988,13,f5911711
+blk_1853362000711586763,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,8.940134999997099,13,f5911711
+blk_3250222548907326311,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.887220699998579,13,f5911711
+blk_7975902979795732677,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.837532900000951,13,f5911711
+blk_-2047689267608347182,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,10.63556410000092,13,f5911711
+blk_6857007767713340964,anomalous,Unexpected error in block deletion; strong evidence of anomaly.,17.135561600000074,21,f5911711
+blk_8873779054322077423,anomalous,,10.008387000001676,4,f5911711
+blk_7866977718619159474,anomalous,,13.602122700001928,14,f5911711
+blk_4103618097516772561,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.2148139000019,13,f5911711

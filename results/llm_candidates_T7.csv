@@ -1,0 +1,51 @@
+BlockId,verdict,explanation,seconds,n_events,prompt_hash
+blk_-7451117103877224669,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,69.14761109999381,13,9e0a5507
+blk_8310382492972554245,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,14.4019902,15,9e0a5507
+blk_-6223482745319133087,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,16.235172100001364,20,9e0a5507
+blk_-7134534099900189948,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,13.198117599997204,13,9e0a5507
+blk_-1959584716853313660,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.282621500009554,13,9e0a5507
+blk_8985727588691172736,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.380453600009787,13,9e0a5507
+blk_5833613341656165137,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,13.868296199987526,14,9e0a5507
+blk_6010880625687674837,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.655360000004293,13,9e0a5507
+blk_8185064880853243385,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,13.729970800006413,15,9e0a5507
+blk_-1223118898724185196,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.74756069999421,13,9e0a5507
+blk_8473853412339672967,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.881330499993055,13,9e0a5507
+blk_-690831046958521608,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,6.128675400002976,13,9e0a5507
+blk_-2806479107694232112,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.29659850000462,13,9e0a5507
+blk_-9010730960872571515,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.502197499998147,13,9e0a5507
+blk_808367648944831268,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,13.040285099996254,13,9e0a5507
+blk_-8908970186131618572,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.043848400004208,13,9e0a5507
+blk_1764240809111531007,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.23623929999303,13,9e0a5507
+blk_-1530550246644918801,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,6.881369800001266,13,9e0a5507
+blk_-2719304497973020166,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,7.029458599994541,13,9e0a5507
+blk_-7946160599810569474,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,13.08606719999807,13,9e0a5507
+blk_7124087884936394164,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,10.99863980000373,13,9e0a5507
+blk_5051446725366696097,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.949064600004931,13,9e0a5507
+blk_-2612521235037209895,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.990365400008159,13,9e0a5507
+blk_3708679726899046099,anomalous,"Incomplete: block was allocated, received, and added to blockMap but does not belong to any file.",20.473909399996046,15,9e0a5507
+blk_131881168302700202,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,13.163004600006389,13,9e0a5507
+blk_8795348913988012372,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,14.205604999995558,14,9e0a5507
+blk_7464911261334306817,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.99024320000899,13,9e0a5507
+blk_3164231179286307724,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.20914229999471,13,9e0a5507
+blk_-3547673123882568027,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.994753799997852,13,9e0a5507
+blk_-3222399956390602562,anomalous,Incomplete: block was allocated and received once but never acknowledged or stored.,10.130101299990201,2,9e0a5507
+blk_8852628922044774114,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,13.35650340000575,13,9e0a5507
+blk_1406138375384208046,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.213277300004847,13,9e0a5507
+blk_-2987045627383466900,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.920728600001894,13,9e0a5507
+blk_-6515916707854344269,anomalous,writeBlock exception during the write; no replica was stored.,10.43165849999059,4,9e0a5507
+blk_8399350740144982924,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,13.18090239999583,13,9e0a5507
+blk_2604365280374426925,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,6.002451899999869,13,9e0a5507
+blk_4998151082629046752,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,16.22000180000032,20,9e0a5507
+blk_8056697760330485062,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,13.810014200003934,14,9e0a5507
+blk_6350358965837169112,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,11.486322899989318,14,9e0a5507
+blk_-3154273072323312515,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.73786320000363,13,9e0a5507
+blk_1707208709130790056,anomalous,"Incomplete: block was allocated, received, and added to blockMap but does not belong to any file.",15.816061999998055,15,9e0a5507
+blk_-7125176879135596686,anomalous,Incomplete: block was allocated and received once but never acknowledged or stored.,9.943155999993905,2,9e0a5507
+blk_1184759834136948493,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,13.58695589999843,13,9e0a5507
+blk_7233024766393624170,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,11.37754240000504,13,9e0a5507
+blk_8136283920026763708,anomalous,Strong event: unexpected error deleting a block missing from volumeMap.,14.90265659999568,14,9e0a5507
+blk_-3998657726095514249,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,12.625456900001154,13,9e0a5507
+blk_-6971565530772226491,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,5.961029599988251,13,9e0a5507
+blk_-4942505194467639896,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,6.127905300003476,13,9e0a5507
+blk_-4251690738173628901,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,6.078584399991087,13,9e0a5507
+blk_8941707168947090060,normal,All lifecycle counts are complete (3 stored replicas) and no error event appears.,17.21290030000091,27,9e0a5507

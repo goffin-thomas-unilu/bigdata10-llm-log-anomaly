@@ -1,0 +1,14 @@
+# main import for data manipulation
+polars>=0.20
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.3
+# for the diagram and notebook
+matplotlib>=3.7
+ipykernel>=6.0
+nbformat>=5.9
+# LLM backends 
+requests>=2.31          # Ollama http api 
+
+# Tests
+pytest>=7.0
