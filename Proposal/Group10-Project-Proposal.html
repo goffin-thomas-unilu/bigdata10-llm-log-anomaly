@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group10-Project-Proposal</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__html"><h1 id="llm-assisted-anomaly-detection-and-explanation-on-hdfs-system-logs">LLM-Assisted Anomaly Detection and Explanation on HDFS System Logs</h1>
+<p><strong>Course:</strong> Big Data, Group Project  - <strong>Proposal</strong><br>
+<strong>Group ID:</strong> 10<br>
+<strong>Members:</strong> Thomas GOFFIN , Alihan HAKAN,  Woodey AJAVON<br>
+<strong>Date:</strong> 13 November 2026<br>
+<strong>Repository:</strong> <a href="https://github.com/goffin-thomas-unilu/bigdata10-llm-log-anomaly">https://github.com/goffin-thomas-unilu/bigdata10-llm-log-anomaly</a></p>
+<hr>
+<h2 id="problem-and-motivation">1. Problem and Motivation</h2>
+<p>Distributed systems produce millions of log lines every day, far more than engineers can read. Classical detectors can flag suspicious activity, but they do not <strong>explain</strong> it, and they often raise false alarms. Large Language Models (LLMs) can read log messages and explain incidents in plain language, but running an LLM on every log entry is too slow and expensive.</p>
+<p><strong>Research question:</strong> <em>Can a fast filter combined with a small quantized LLM detect and explain anomalies in large log collections at a much lower cost than running the LLM on all the data?</em></p>
+<p><strong>Expected value:</strong> faster incident diagnosis, less manual work for engineers, and lower compute cost.</p>
+<h2 id="dataset">2. Dataset</h2>
+<p>We use the <strong>HDFS log dataset</strong> from the public <strong>Loghub</strong> collection.</p>
+<ul>
+<li>Size: about 11 million log lines, grouped into roughly 575,000 blocks (sessions identified by <code>block_id</code>).</li>
+<li>Labels: each block is labelled normal or anomalous (anomalies are a small minority).</li>
+<li>Format: raw logs plus the pre-parsed “structured” version with event templates.</li>
+<li>Split: block-level train/test split (e.g. 80/20) to avoid data leakage.</li>
+<li>Privacy: the dataset is public and anonymized. We still mask IP addresses and identifiers before sending text to the LLM.</li>
+</ul>
+<h2 id="methodology">3. Methodology</h2>
+<p>LLM selected : Phi-3 Mini 3.8B<br>
+<strong>Why Phi-3 Mini</strong></p>
+<ul>
+<li>Good quality/size compromise: Q4 ≈ 2.2 GB, Q8 ≈ 4 GB, so we can compare the two on a laptop.</li>
+<li>It follows instructions well (“respond in JSON”), which is essential for our {verdict, explanation} format.</li>
+<li>It’s fast on CPU, so 200 to 500 blocks are still manageable.</li>
+<li>The quantized versions Q4 and Q8 already exist</li>
+</ul>
+<h3 id="pipeline">3.1 Pipeline</h3>
+<pre><code>HDFS logs
+   |
+   v
+[1] Load and group by block_id (Polars or Pandas)
+   |
+   v
+[2] Build block x template count matrix
+   |
+   v
+[3] Isolation Forest: keep the most suspicious 5-10% of blocks
+   |
+   v
+[4] Quantized LLM on candidates only: verdict + short explanation
+   |
+   v
+[5] Evaluation (quality, speed, cost)
+</code></pre>
+<h3 id="steps">3.2 Steps</h3>
+<ol>
+<li><strong>Loading and grouping.</strong> Read the logs with Polars and group lines by <code>block_id</code>.</li>
+<li><strong>Features.</strong> Use the event templates provided by Loghub (or <code>drain3</code> if needed) to count how many times each template appears in each block.</li>
+<li><strong>Candidate filtering.</strong> Train an Isolation Forest (scikit-learn) on these counts and keep only the highest-scoring blocks as candidates.</li>
+<li><strong>LLM analysis.</strong> A pre-quantized small model (Phi-3 Mini 3.8B, run with Ollama or <code>llama-cpp-python</code>) receives the sequence of event templates of a candidate block, with IPs and identifiers masked. It returns a JSON object <code>{"verdict": "normal|anomalous", "explanation": "..."}</code>.</li>
+<li><strong>Evaluation.</strong> Compare with the baselines below.</li>
+</ol>
+<h3 id="baselines-and-metrics">3.3 Baselines and metrics</h3>
+<p><strong>Baselines</strong></p>
+<ul>
+<li>(a) Isolation Forest alone (no LLM).</li>
+<li>(b) LLM applied without filtering, on a random sample of blocks, to estimate the cost of the “LLM on everything” approach.</li>
+</ul>
+<p><strong>Metrics</strong></p>
+<ul>
+<li>Detection quality: precision, recall, F1.</li>
+<li>Efficiency: total runtime, throughput (lines/second), percentage of blocks sent to the LLM, estimated time and cost per million lines.</li>
+<li>Scalability: Polars pipeline runtime on 10%, 50% and 100% of the data.</li>
+<li>Quantization: compare Q4 vs Q8 (or FP16) on 200 to 500 candidate blocks in terms of memory, speed and F1.</li>
+<li>Explanation quality: manual rating of 30 explanations (correct / partially correct / incorrect).</li>
+</ul>
+<h3 id="ethics-and-limitations">3.4 Ethics and limitations</h3>
+<p>LLMs can hallucinate causes, so explanations are treated as suggestions and checked on a sample. Real-world logs may contain personal or confidential data, which is why we mask sensitive fields. Results on HDFS may not generalize to other systems.</p>
+<h2 id="targeted-objectives">4. Targeted Objectives</h2>
+
+<table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Concrete deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Technical implementation</td>
+<td>End-to-end pipeline from raw logs to verdict and explanation</td>
+</tr>
+<tr>
+<td>2. Scalability and performance</td>
+<td>Polars pipeline with runtime measured on 10%, 50%, 100% of the data</td>
+</tr>
+<tr>
+<td>3. Advanced technique</td>
+<td>Quantized LLM, with Q4 vs Q8/FP16 comparison</td>
+</tr>
+<tr>
+<td>5. Quantifiable impact</td>
+<td>Measured F1, runtime and cost against the baselines</td>
+</tr>
+</tbody>
+</table><p>Objective 4 (ethics) is partially addressed through PII masking and hallucination analysis, but is not a main objective</p>
+<h2 id="expected-outcomes">5. Expected Outcomes</h2>
+<p>Hypotheses to be tested (not guaranteed):</p>
+<ul>
+<li>The filter reduces the number of blocks sent to the LLM by about 90-95%.</li>
+<li>The hybrid approach reaches an F1 comparable to or better than Isolation Forest alone.</li>
+<li>The hybrid approach is much faster and cheaper than the LLM on all data.</li>
+<li>Q4 quantization greatly reduces memory with limited loss in quality.</li>
+<li>The LLM provides explanations that the baseline cannot.</li>
+</ul>
+<p><strong>Deliverables:</strong> reproducible GitHub repository, README with setup instructions, notebooks, and a final report.</p>
+<h2 id="planning">6. Planning</h2>
+
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Task</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>T1</td>
+<td>Data loading, grouping, template count matrix</td>
+</tr>
+<tr>
+<td>2</td>
+<td>T2</td>
+<td>Isolation Forest and baseline evaluation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>T3</td>
+<td>LLM integration, Q4 vs Q8 comparison</td>
+</tr>
+<tr>
+<td>4</td>
+<td>T4</td>
+<td>Scalability tests, explanation rating, README and report</td>
+</tr>
+</tbody>
+</table><h2 id="risks-and-mitigation">7. Risks and Mitigation</h2>
+
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM too slow on CPU</td>
+<td>Reduce the number of candidates or use a smaller model</td>
+</tr>
+<tr>
+<td>Low recall from the filter</td>
+<td>Increase the percentage of blocks kept or add features</td>
+</tr>
+<tr>
+<td>Hardware limits</td>
+<td>Work on a subsample and report scalability on the tested sizes</td>
+</tr>
+<tr>
+<td>Weak explanations</td>
+<td>Use a fixed prompt format with a few examples</td>
+</tr>
+</tbody>
+</table><p><strong>Possible extensions (if time allows):</strong> add the BGL dataset, or use Dask for larger volumes.</p>
+<h2 id="references">8. References</h2>
+<ol>
+<li>He, S., Zhu, J., He, P., Lyu, M. R. <em>Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics.</em> ISSRE 2023.</li>
+<li>He, P., Zhu, J., Zheng, Z., Lyu, M. R. <em>Drain: An Online Log Parsing Approach with Fixed Depth Tree.</em> ICWS 2017.</li>
+<li>Xu, W., Huang, L., Fox, A., Patterson, D., Jordan, M. <em>Detecting Large-Scale System Problems by Mining Console Logs.</em> SOSP 2009.</li>
+<li>Documentation: Polars, scikit-learn, Ollama, llama.cpp.</li>
+</ol>
+</div>
+</body>
+
+</html>
