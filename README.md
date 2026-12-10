@@ -29,12 +29,14 @@ Only the blocks flagged by the cheap filter reach the LLM, which then returns
 | `results/` | `metrics.csv`, `explanations_rated.csv`, figures, per-run CSVs |
 | `report/final_report.md` | final report |
 | `stepbystep.txt` | commands to reproduce everything, in order |
+| `tests/` | unit tests (masking, JSON parsing, filter, hybrid estimate, cost model); no data or LLM needed |
 
 ## Quick start
 
 ```bash
 python -m venv .venv && .venv\Scripts\activate        # Linux/Mac: source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m pytest -q                                     # 28 unit tests, no data or LLM needed
 python scripts/download_data.py                         # ~ 1.5 GB download
 python -m src.pipeline check                            # validate the files (575,061 blocks expected)
 python -m src.pipeline stats                            # per-template anomaly rates + rule baseline (c)
