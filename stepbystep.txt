@@ -30,13 +30,13 @@ STEP BY STEP - reproduce the whole project
    are part of the repository and are needed by --exclude-labels: do not delete them.
    EXCL=T4,T5,T5_nohints,T5_allevents,T6,T7
 
-   python -m src.pipeline hybrid --label Q4 --n-blocks 100 --seed 123 --exclude-labels $EXCL
+   python -m src.pipeline hybrid --label Q4 --n-blocks 300 --seed 123 --exclude-labels $EXCL
    python -m src.pipeline hybrid --label abl_nohints --n-blocks 100 --seed 123 --exclude-labels $EXCL --no-hints
-   python -m src.pipeline unfiltered --label Q4 --n-blocks 30 --seed 123 --exclude-labels $EXCL
-   python -m src.pipeline hybrid --label Q8 --model phi3:3.8b-mini-4k-instruct-q8_0 --n-blocks 100 --seed 123 --exclude-labels $EXCL
+   python -m src.pipeline unfiltered --label Q4 --n-blocks 100 --seed 123 --exclude-labels $EXCL
+   python -m src.pipeline hybrid --label Q8 --model phi3:3.8b-mini-4k-instruct-q8_0 --n-blocks 300 --seed 123 --exclude-labels $EXCL
    (PowerShell: replace $EXCL by the list T4,T5,T5_nohints,T5_allevents,T6,T7)
-   Each 100-block run takes about 20-35 minutes on a laptop CPU; runs resume from the cache if interrupted.
-   Optional: --keep-all-events (ablation), --n-blocks 300 (tighter intervals, about 1 hour for Q4).
+   Each 300-block run takes about 1 hour (Q4) and 1.5 hours (Q8) on a laptop CPU; runs resume from the cache if interrupted.
+   The no-hints ablation stays at 100 blocks (the first 100 of the Q4 sample). Optional: --keep-all-events (ablation).
    Inspect mistakes:  python -m src.pipeline errors --label Q4
 
 6. Scalability (Polars)
