@@ -45,9 +45,9 @@ ollama pull phi3:3.8b-mini-4k-instruct-q4_K_M
 ollama pull phi3:3.8b-mini-4k-instruct-q8_0
 
 # final evaluation (seed 123, blocks of the development runs excluded)
-python -m src.pipeline hybrid --label Q4 --n-blocks 100 --seed 123 --exclude-labels T4,T5,T5_nohints,T5_allevents,T6,T7
-python -m src.pipeline hybrid --label Q8 --model phi3:3.8b-mini-4k-instruct-q8_0 --n-blocks 100 --seed 123 --exclude-labels T4,T5,T5_nohints,T5_allevents,T6,T7
-python -m src.pipeline unfiltered --label Q4 --n-blocks 30 --seed 123 --exclude-labels T4,T5,T5_nohints,T5_allevents,T6,T7
+python -m src.pipeline hybrid --label Q4 --n-blocks 300 --seed 123 --exclude-labels T4,T5,T5_nohints,T5_allevents,T6,T7
+python -m src.pipeline hybrid --label Q8 --model phi3:3.8b-mini-4k-instruct-q8_0 --n-blocks 300 --seed 123 --exclude-labels T4,T5,T5_nohints,T5_allevents,T6,T7
+python -m src.pipeline unfiltered --label Q4 --n-blocks 100 --seed 123 --exclude-labels T4,T5,T5_nohints,T5_allevents,T6,T7
 python -m src.pipeline scalability
 ```
 
@@ -63,8 +63,8 @@ See `stepbystep.txt` for the full procedure (ablation `--no-hints`, explanation 
   `Event_traces.csv`: distinct templates with their counts, lifecycle counters, and hints computed on the training split.
 - **Privacy:** `src/prompts.py::mask_text` masks IPs, block ids, paths, hex and numbers before
   any text reaches the LLM (Loghub templates already use `<*>` placeholders).
-- **Hybrid metrics:** running the LLM on every candidate takes about 38 hours on CPU, so it is run
-  on a random sample (100 in the reported results) of the candidates. The full-test-set hybrid F1 is then an
+- **Hybrid metrics:** running the LLM on every candidate takes about 37 hours on CPU, so it is run
+  on a random sample (300 in the reported results) of the candidates. The full-test-set hybrid F1 is then an
   *estimate* extrapolated from the sample's TPR/FPR (`extrapolate_hybrid`). Use `--n-blocks 0`
   to measure on all candidates.
 - **Cost:** `USD/hour` is an assumed price of a CPU instance (default 0.50, `--usd-per-hour`),
@@ -77,11 +77,11 @@ See `stepbystep.txt` for the full procedure (ablation `--no-hints`, explanation 
 1. Technical implementation - end-to-end pipeline
 2. Scalability and performance - Polars runtime on 10/50/100% of the data
 3. Advanced technique - quantized LLM, Q4 vs Q8
-4. NOT COVERED
+4. Ethics - partially covered (see below)
 5. Quantifiable impact - F1, runtime and cost against baselines (a) and (b)
 
-Objective 4 (ethics) is partially addressed (PII masking, hallucination check on 30 explanations).
+Objective 4 (ethics) is partially addressed: PII masking and a hallucination check on 30 rated explanations (`results/explanations_rated.csv`).
 
 ## References
 
-Loghub (He et al., ISSRE 2023); Drain (He et al., ICWS 2017); Xu et al., SOSP 2009.
+Loghub (Zhu et al., ISSRE 2023); Drain (He et al., ICWS 2017); Xu et al., SOSP 2009; Isolation Forest (Liu et al., ICDM 2008); Phi-3 (Abdin et al., 2024).
