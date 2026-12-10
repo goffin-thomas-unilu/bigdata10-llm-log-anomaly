@@ -4,8 +4,7 @@
 **Group 10:** Thomas Goffin, Alihan Hakan, Woodey Ajavon
 **Repository:** https://github.com/goffin-thomas-unilu/bigdata10-llm-log-anomaly
 
-> Numbers come from `results/metrics.csv` (final runs, evaluation seed 123). Two items are for the group to complete, marked
-> in square brackets: who rated the explanations (section 4.6) and the number of anomalies in the unfiltered sample (section 4.2).
+> Numbers come from `results/metrics.csv`
 
 ## 1. Problem and research question
 
@@ -85,16 +84,16 @@ blocks away from the LLM.
 | (a) Isolation Forest alone, best (2%) | 0.675 | 0.828 | 0.569 | 0% | - | - |
 | (a) Isolation Forest alone @10% | 0.400 | 0.258 | 0.896 | 0% | - | - |
 | (c) Rule "any strong event" | **0.854** | 0.883 | 0.827 | 0% | - | - |
-| (b) LLM on everything (Q4) | undefined** | - | - | 100% | 121.6 h | 60.80 |
+| (b) LLM on everything (Q4) | n/a (latency only)** | - | - | 100% | 121.6 h | 60.80 |
 | **Hybrid IF + Phi-3 Q4** (estimate, 300 candidates) | **0.854** | 0.985 | 0.754 | 10.2% | 16.6 h | 8.32 |
 | Hybrid IF + Phi-3 Q8 (estimate, 300 candidates) | 0.847 | 0.984 | 0.743 | 10.2% | 23.4 h | 11.72 |
 | Hybrid, no hints (Q4, estimate, 100 candidates) | 0.421 | 0.294 | 0.740 | 10.2% | 19.5 h | 9.73 |
 
+The hybrid F1 is an estimate from 300 candidates; the rule F1 is measured on the full test set
 \* Assumed price of 0.50 USD per CPU hour (an assumption, not a measurement). LLM time only; the filter takes a
 few seconds.
 \*\* On 100 random blocks (8.51 s per block) precision, recall and F1 are 0. With 2.93% anomalies such a sample holds only
 about 3 anomalies, so these values say nothing about the LLM alone; the sample is used for the latency.
-[Group: insert the actual number of anomalies among these 100 blocks.]
 
 - **Cost.** The hybrid needs 16.6 h of LLM time per million lines against 121.6 h for the LLM on everything:
   **7.3 times less (86% saving)**. Candidate blocks are slower to process (11.4 s per block vs 8.5 s for random
@@ -105,11 +104,11 @@ about 3 anomalies, so these values say nothing about the LLM alone; the sample i
 - **Estimated hybrid.** F1 0.854 for Q4. Combining the intervals above gives a plausible range of 0.77 to 0.90 (not a
   formal confidence interval). The estimated recall (0.754) is the filter's recall (0.896) times the LLM's (0.841).
   On the first 100 candidates the estimate was 0.797; the extension to 300 gives 0.854, consistent with sampling
-  variation.
-- **Same F1 as the simple rule, different trade-off.** The hybrid (F1 0.854) equals rule (c) (F1 0.854): it is more precise
-  (0.985 against 0.883) and finds fewer anomalies (recall 0.754 against 0.827). The LLM therefore does not detect better
-  than the rule. Its value is the natural-language explanation, which the rule cannot give. The hint statistics also come
-  from the labeled training split, so the LLM is not an unsupervised detector.
+  variation.This assumes the LLM's recall on the filter's true positives is the same as on the 300-candidate sample.
+  If the filter's easiest true positives are over-represented among candidates, the real hybrid recall could be lower.
+- Same detection quality as the simple rule, different trade-off. The hybrid's F1 (0.854) is an estimate; the rule's F1 (0.854) is measured.
+  Given the uncertainty on the estimate (0.77–0.90), the two are equivalent, not an exact tie. The hybrid is more precise (0.985 vs 0.883) but finds fewer anomalies (recall 0.754 vs 0.827).
+  The LLM does not detect better than the rule; its value is the explanation.
 
 ### 4.3 Quantization: Q4 vs Q8 (same 300 candidates)
 
@@ -177,7 +176,7 @@ Rating scale: **correct** = every statement is true given the lifecycle counters
 The four partial cases: three normal blocks whose explanation says "3 stored replicas" while the counters show 4, 5 and 9
 (the verdict and "no error event" are right, the number is wrong), and one anomalous block explained as a "Redundant
 addStoredBlock request for a block not belonging to any file" when only the second half is present (event E28; the
-"redundant" event E27 is absent). [Group: state who rated and that the ratings were checked against the counters.]
+"redundant" event E27 is absent).
 
 The 30 explanations were drawn at random from the first 100 evaluated candidates (Q4): 23 concern blocks labeled normal and
 7 anomalous blocks, and in this sample the verdict matched the label every time (the 6 anomalies missed in those 100 blocks
@@ -192,33 +191,31 @@ Observations from reading the explanations: they are short and mostly accurate f
 formulaic: the same sentence is repeated for every block with the same event. In rare cases the model repeats
 wording from an example that does not fit the block (for instance describing 3 stored replicas for a block with 7).
 
-Caveat: explanations given with a wrong verdict are not rated here. On a development sample the model described a block
-with 7 stored replicas as complete with 3, which would be rated incorrect.
-
 ## 5. Discussion: hypotheses of the proposal
 
 | Hypothesis | Verdict |
 |---|---|
-| The filter reduces the blocks sent to the LLM by about 90-95% | **Mostly confirmed.** 89.8% reduction at the 10% setting (10.19% sent, because of ties). At 5% the reduction is larger but recall drops to 69%, so 5% is not enough. |
-| Hybrid F1 comparable or better than Isolation Forest alone | **Confirmed**: 0.854 against 0.675 (best filter setting) and 0.400 (same 10% filter). Equal to the simple rule (0.854), not better. |
-| Hybrid much faster and cheaper than the LLM on all data | **Confirmed**: 7.3 times less LLM time (16.6 h vs 121.6 h per M lines). The USD figures depend on an assumed price. |
-| Q4 greatly reduces memory with limited quality loss | **Confirmed on 300 candidates**: 29% less memory, 29% less time, F1 0.908 against 0.901 (one anomaly out of 82). |
-| The LLM gives explanations that the baseline cannot | **Confirmed in kind** (baselines give no explanation); quality: 87% correct and 13% partially correct on 30 rated explanations (4.6), with the caveats listed there. |
+| The filter reduces the blocks sent to the LLM by about 90-95% | Mostly confirmed. 89.8% reduction at the 10% setting (10.19% sent, because of ties) — just below the 90% lower bound. At 5% the reduction is larger but recall drops to 69%, so 5% is not enough |
+| Hybrid F1 comparable or better than Isolation Forest alone | **Confirmed**: 0.854 against 0.675 (best filter setting) and 0.400 (same 10% filter). Equal to the simple rule (0.854), not better |
+| Hybrid much faster and cheaper than the LLM on all data | **Confirmed**: 7.3 times less LLM time (16.6 h vs 121.6 h per M lines). The USD figures depend on an assumed price |
+| Q4 greatly reduces memory with limited quality loss | **Confirmed on 300 candidates**: 29% less memory, 29% less time, F1 0.908 against 0.901 (one anomaly out of 82) |
+| The LLM gives explanations that the baseline cannot | **Confirmed in kind** (baselines give no explanation) quality: 87% correct and 13% partially correct on 30 rated explanations (4.6), with the caveats listed there |
 
 ## 6. Ethics and limitations
 
 - **Hallucinations.** Explanations can be wrong (wrong replica counts, wording copied from examples). They are
-  suggestions to be checked and were rated manually on a sample of 30.
-- **Privacy.** HDFS_v1 is public and anonymized; IPs, block ids, paths and numbers are still masked before the LLM call.
+  suggestions to be checked and were rated manually on a sample of 30. Explanations given with a wrong verdict were not rated
+  on a development sample the model described a block with 7 stored replicas as complete with 3, which would be rated incorrect.
+- **Privacy.** HDFS_v1 is public and anonymized; IPs, block ids, paths and numbers are still masked before the LLM call
 - **Supervised information.** The prompt hints and the routine-event list come from the labeled training split. The
-  LLM is therefore not a zero-shot detector; the no-hints ablation shows its behaviour without this information.
+  LLM is therefore not a zero-shot detector; the no-hints ablation shows its behaviour without this information
 - **Sample size.** LLM results rest on 300 candidate blocks (82 anomalies), within the 200-500 blocks planned in the
   proposal, because of CPU time (about 11-16 s per block). Intervals remain visible (recall 0.75-0.91). The unfiltered
-  baseline rests on 100 random blocks and is used only for latency. The ablation without hints uses 100 candidates.
-- **Estimates.** Hybrid F1 and the cost per million lines are extrapolations from samples under an assumed hourly price.
-- **Generalization.** The prompt and the hints are specific to HDFS_v1 and its labeling; another system needs new statistics.
-- **Ties.** Identical count vectors make the candidate set slightly larger than the requested fraction.
-- **Hardware.** A single laptop (i5-1235U, 15.7 GB RAM, CPU only); times are specific to it.
+  baseline rests on 100 random blocks and is used only for latency. The ablation without hints uses 100 candidates
+- **Estimates.** Hybrid F1 and the cost per million lines are extrapolations from samples under an assumed hourly price
+- **Generalization.** The prompt and the hints are specific to HDFS_v1 and its labeling; another system needs new statistics
+- **Ties.** Identical count vectors make the candidate set slightly larger than the requested fraction
+- **Hardware.** A single laptop (i5-1235U, 15.7 GB RAM, CPU only); times are specific to it, some runs were very long (~2h)
 
 ## 7. Conclusion
 
