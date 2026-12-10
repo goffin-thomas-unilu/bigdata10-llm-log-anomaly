@@ -217,10 +217,10 @@ wording from an example that does not fit the block (for instance describing 3 s
 - **Ties** Identical count vectors make the candidate set slightly larger than the requested fraction
 - **Hardware** A single laptop (i5-1235U, 15.7 GB RAM, CPU only); times are specific to it, some runs were very long (~2h)
 - **Use of AI tools** :  A general-purpose LLM assistant was used for peripheral tasks only:
-  (i) designing the results/ directory layout and writing the scripts that aggregate per-run metrics into results/metrics.csv
-  (ii) writing utility code (masking functions, JSON parsing, CSV aggregation) and debugging Python and Ollama errors
-  (iii) language editing and formatting tables from data provided by the group
-  (iv) explaining concepts (Isolation Forest, quantization levels, Wilson intervals) and looking up command syntax, with all conceptual understanding checked against the primary sources cited in this report
+  - (i) designing the results/ directory layout and writing the scripts that aggregate per-run metrics into results/metrics.csv
+  - (ii) writing utility code (masking functions, JSON parsing, CSV aggregation) and debugging Python and Ollama errors
+  - (iii) language editing and formatting tables from data provided by the group
+  - (iv) explaining concepts (Isolation Forest, quantization levels, Wilson intervals) and looking up command syntax, with all conceptual understanding checked against the primary sources cited in this report
 
 ## 7. Conclusion
 
