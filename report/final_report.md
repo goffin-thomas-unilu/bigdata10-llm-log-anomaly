@@ -51,7 +51,7 @@ verdict that depends on training statistics.
 **Protocol.** The prompt was developed on development samples (seed 42, runs T2-T7). The final evaluation uses a
 different seed (123) and **excludes all blocks used in development**, so the prompt was never tuned on the blocks
 reported below. Samples are nested: the 100 first blocks of the 300-block runs are the 100-block runs used for the
-ablation and the explanation rating. Q4 and Q8 are evaluated on the same 300 candidates.
+ablation. Q4 and Q8 are evaluated on the same 300 candidates; the 30 rated explanations are drawn from the Q4 run.
 
 **Estimated hybrid metrics.** Running the LLM on all 11,723 candidates would take about 37 hours on our CPU
 (11,723 blocks x 11.4 s), so we run it on a random sample of 300 candidates and extrapolate: non-candidates are predicted
@@ -89,10 +89,10 @@ blocks away from the LLM.
 | Hybrid IF + Phi-3 Q8 (estimate, 300 candidates) | 0.847 | 0.984 | 0.743 | 10.2% | 23.4 h | 11.72 |
 | Hybrid, no hints (Q4, estimate, 100 candidates) | 0.421 | 0.294 | 0.740 | 10.2% | 19.5 h | 9.73 |
 
-The hybrid F1 is an estimate from 300 candidates; the rule F1 is measured on the full test set
+The hybrid F1 is an estimate from 300 candidates; the rule F1 is measured on the full test set.
 \* Assumed price of 0.50 USD per CPU hour (an assumption, not a measurement). LLM time only; the filter takes a
 few seconds.
-\*\* On 100 random blocks (8.51 s per block) precision, recall and F1 are 0. With 2.93% anomalies such a sample holds only
+\*\* On 100 random blocks (8.51 s per block) precision, recall and F1 are 0. With 2.93% anomalies such a sample holds on average only
 about 3 anomalies, so these values say nothing about the LLM alone; the sample is used for the latency.
 
 - **Cost.** The hybrid needs 16.6 h of LLM time per million lines against 121.6 h for the LLM on everything:
@@ -104,9 +104,9 @@ about 3 anomalies, so these values say nothing about the LLM alone; the sample i
 - **Estimated hybrid.** F1 0.854 for Q4. Combining the intervals above gives a plausible range of 0.77 to 0.90 (not a
   formal confidence interval). The estimated recall (0.754) is the filter's recall (0.896) times the LLM's (0.841).
   On the first 100 candidates the estimate was 0.797; the extension to 300 gives 0.854, consistent with sampling
-  variation.This assumes the LLM's recall on the filter's true positives is the same as on the 300-candidate sample.
+  variation. This assumes the LLM's recall on the filter's true positives is the same as on the 300-candidate sample.
   If the filter's easiest true positives are over-represented among candidates, the real hybrid recall could be lower.
-- Same detection quality as the simple rule, different trade-off. The hybrid's F1 (0.854) is an estimate; the rule's F1 (0.854) is measured.
+- **Same detection quality as the simple rule, different trade-off.** The hybrid's F1 (0.854) is an estimate; the rule's F1 (0.854) is measured.
   Given the uncertainty on the estimate (0.77–0.90), the two are equivalent, not an exact tie. The hybrid is more precise (0.985 vs 0.883) but finds fewer anomalies (recall 0.754 vs 0.827).
   The LLM does not detect better than the rule; its value is the explanation.
 
@@ -119,7 +119,7 @@ about 3 anomalies, so these values say nothing about the LLM alone; the sample i
 
 Q4 uses 29% less memory and 29% less time per block (Q8 is 41% slower). The quality difference is one anomaly out of 82
 (69 against 68 found), far below what 300 blocks can detect: on this sample Q4 shows **no measurable quality loss**,
-with a precision of the conclusion limited to differences of roughly 0.1 in recall. Memory is the value reported by
+although a sample of this size can only detect differences of roughly 0.1 in recall. Memory is the value reported by
 Ollama (weights plus context cache), not the size of the model file. FP16 was not tested (about 7.6 GB, too large for
 15.7 GB of RAM to run comfortably).
 
@@ -161,66 +161,65 @@ scales sub-linearly on a single machine. The Isolation Forest fit takes 0.40 s, 
 100% of the blocks. These stages are negligible next to the LLM (hours). Memory use was not measured. Beyond one
 machine's memory, the same logic would move to Dask or Spark.
 
-### 4.6 Explanation quality (30 manual ratings)
+### 4.6 Explanation quality (30 ratings)
 
 Rating scale: **correct** = every statement is true given the lifecycle counters and the events of the block;
-**partially correct** = the verdict and the main reason are right but one specific statement is wrong;
-**incorrect** = the reason given is false. Each rating has a one-line justification in `results/explanations_rated.csv`.
+**partially correct** = the main reason is right but one specific statement is wrong;
+**incorrect** = the verdict or the main reason is false. The 30 explanations were drawn at random from the 300 evaluated
+candidates (Q4) and checked against the lifecycle counters and strong events added by
+`python -m src.pipeline rating_context`. Each rating has a one-line justification in `results/explanations_rated.csv`.
 
 | | correct | partially correct | incorrect |
 |---|---|---|---|
-| All 30 explanations | **26 (87%)** | 4 (13%) | 0 |
-| of which normal blocks (23) | 20 | 3 | 0 |
-| of which anomalous blocks (7) | 6 | 1 | 0 |
+| All 30 explanations | **27 (90%)** | 1 (3%) | 2 (7%) |
+| of which normal blocks (19) | 19 | 0 | 0 |
+| of which anomalous blocks (11) | 8 | 1 | 2 |
 
-The four partial cases: three normal blocks whose explanation says "3 stored replicas" while the counters show 4, 5 and 9
-(the verdict and "no error event" are right, the number is wrong), and one anomalous block explained as a "Redundant
-addStoredBlock request for a block not belonging to any file" when only the second half is present (event E28; the
-"redundant" event E27 is absent).
+The partial case is an anomalous block explained as "Incomplete: ... does not belong to any file": the decisive event
+(E28) is right, but the lifecycle is complete (4 stored replicas), so "incomplete" is false. The two incorrect cases are
+the two anomalies of the sample that the model missed: it answered "All lifecycle counts are complete (3 stored
+replicas)" for blocks with 5 and 7 stored replicas, and ignored the re-replication events present in them (E25, E18,
+E16, E6, about 66% anomalous in training).
 
-The 30 explanations were drawn at random from the first 100 evaluated candidates (Q4): 23 concern blocks labeled normal and
-7 anomalous blocks, and in this sample the verdict matched the label every time (the 6 anomalies missed in those 100 blocks
-are not in it, so the sample does not represent the errors). The 23 explanations of normal blocks are the same sentence,
-copied from the few-shot example ("All lifecycle counts are complete (3 stored replicas)..."): they are correct only if
-the lifecycle counters really show 3 stored replicas, which was checked with the counters added by
-`python -m src.pipeline rating_context`. They carry little information; the informative explanations are those of
-anomalous blocks.
-
-Observations from reading the explanations: they are short and mostly accurate for the strong-evidence cases
-(a deletion error, a write exception, a block that is allocated and received once but never stored), but they are
-formulaic: the same sentence is repeated for every block with the same event. In rare cases the model repeats
-wording from an example that does not fit the block (for instance describing 3 stored replicas for a block with 7).
+The 19 explanations of normal blocks are the same sentence, copied from the few-shot example ("All lifecycle counts are
+complete (3 stored replicas)..."). They are correct because these blocks really show 3 stored replicas, but they carry
+little information. The informative explanations are those of anomalous blocks: short and accurate when a strong event
+is present (a deletion error, a write exception, a block that is allocated and received once but never stored), but
+formulaic, since the same sentence is repeated for every block with the same event. When the model is wrong, the
+explanation repeats the wording of an example that does not fit the block, which is exactly the failure that makes
+manual checking necessary.
 
 ## 5. Discussion: hypotheses of the proposal
 
 | Hypothesis | Verdict |
 |---|---|
-| The filter reduces the blocks sent to the LLM by about 90-95% | Mostly confirmed. 89.8% reduction at the 10% setting (10.19% sent, because of ties) — just below the 90% lower bound. At 5% the reduction is larger but recall drops to 69%, so 5% is not enough |
-| Hybrid F1 comparable or better than Isolation Forest alone | **Confirmed**: 0.854 against 0.675 (best filter setting) and 0.400 (same 10% filter). Equal to the simple rule (0.854), not better |
-| Hybrid much faster and cheaper than the LLM on all data | **Confirmed**: 7.3 times less LLM time (16.6 h vs 121.6 h per M lines). The USD figures depend on an assumed price |
-| Q4 greatly reduces memory with limited quality loss | **Confirmed on 300 candidates**: 29% less memory, 29% less time, F1 0.908 against 0.901 (one anomaly out of 82) |
-| The LLM gives explanations that the baseline cannot | **Confirmed in kind** (baselines give no explanation) quality: 87% correct and 13% partially correct on 30 rated explanations (4.6), with the caveats listed there |
+| The filter reduces the blocks sent to the LLM by about 90-95% | **Mostly confirmed**: 89.8% reduction at the 10% setting (10.19% sent, because of ties), just below the 90% lower bound. At 5% the reduction is larger but recall drops to 69%, so 5% is not enough. |
+| Hybrid F1 comparable or better than Isolation Forest alone | **Confirmed**: 0.854 against 0.675 (best filter setting) and 0.400 (same 10% filter). Equal to the simple rule (0.854), not better. |
+| Hybrid much faster and cheaper than the LLM on all data | **Confirmed**: 7.3 times less LLM time (16.6 h vs 121.6 h per M lines). The USD figures depend on an assumed price. |
+| Q4 greatly reduces memory with limited quality loss | **Confirmed on 300 candidates**: 29% less memory, 29% less time, F1 0.908 against 0.901 (one anomaly out of 82). |
+| The LLM gives explanations that the baseline cannot | **Confirmed in kind** (the baselines give no explanation). Quality: 90% correct, 3% partially correct and 7% incorrect on 30 rated explanations (4.6); the incorrect ones accompany wrong verdicts. |
 
 ## 6. Ethics and limitations
 
-- **Hallucinations** Explanations can be wrong (wrong replica counts, wording copied from examples). They are
-  suggestions to be checked and were rated manually on a sample of 30. Explanations given with a wrong verdict were not rated
-  on a development sample the model described a block with 7 stored replicas as complete with 3, which would be rated incorrect.
-- **Privacy** HDFS_v1 is public and anonymized; IPs, block ids, paths and numbers are still masked before the LLM call
-- **Supervised information** The prompt hints and the routine-event list come from the labeled training split. The
-  LLM is therefore not a zero-shot detector; the no-hints ablation shows its behaviour without this information
-- **Sample size** LLM results rest on 300 candidate blocks (82 anomalies), within the 200-500 blocks planned in the
+- **Hallucinations.** Explanations can be wrong (wrong replica counts, wording copied from examples). They are
+  suggestions to be checked and were rated on a sample of 30 (4.6): 2 of 30 were incorrect, for instance a block with
+  7 stored replicas described as complete with 3.
+- **Privacy.** HDFS_v1 is public and anonymized; IPs, block ids, paths and numbers are still masked before the LLM call.
+- **Supervised information.** The prompt hints and the routine-event list come from the labeled training split. The
+  LLM is therefore not a zero-shot detector; the no-hints ablation shows its behaviour without this information.
+- **Sample size.** LLM results rest on 300 candidate blocks (82 anomalies), within the 200-500 blocks planned in the
   proposal, because of CPU time (about 11-16 s per block). Intervals remain visible (recall 0.75-0.91). The unfiltered
-  baseline rests on 100 random blocks and is used only for latency. The ablation without hints uses 100 candidates
-- **Estimates** Hybrid F1 and the cost per million lines are extrapolations from samples under an assumed hourly price
-- **Generalization** The prompt and the hints are specific to HDFS_v1 and its labeling; another system needs new statistics
-- **Ties** Identical count vectors make the candidate set slightly larger than the requested fraction
-- **Hardware** A single laptop (i5-1235U, 15.7 GB RAM, CPU only); times are specific to it, some runs were very long (~2h)
-- **Use of AI tools** :  A general-purpose LLM assistant was used for peripheral tasks only:
-  - (i) designing the results/ directory layout and writing the scripts that aggregate per-run metrics into results/metrics.csv
-  - (ii) writing utility code (masking functions, JSON parsing, CSV aggregation) and debugging Python and Ollama errors
-  - (iii) language editing and formatting tables from data provided by the group
-  - (iv) explaining concepts (Isolation Forest, quantization levels, Wilson intervals) and looking up command syntax, with all conceptual understanding checked against the primary sources cited in this report
+  baseline rests on 100 random blocks and is used only for latency. The ablation without hints uses 100 candidates.
+- **Estimates.** Hybrid F1 and the cost per million lines are extrapolations from samples under an assumed hourly price.
+- **Generalization.** The prompt and the hints are specific to HDFS_v1 and its labeling; another system needs new statistics.
+- **Ties.** Identical count vectors make the candidate set slightly larger than the requested fraction.
+- **Hardware.** A single laptop (i5-1235U, 15.7 GB RAM, CPU only); times are specific to it, some runs were very long (~2h).
+- **Use of AI tools.** A general-purpose LLM assistant was used for peripheral tasks only:
+  - (i) designing the `results/` directory layout and writing the scripts that aggregate per-run metrics into `results/metrics.csv`;
+  - (ii) writing utility code (masking functions, JSON parsing, CSV aggregation) and debugging Python and Ollama errors;
+  - (iii) language editing and formatting tables from data provided by the group;
+  - (iv) explaining concepts (Isolation Forest, quantization levels, Wilson intervals) and looking up command syntax, with all conceptual understanding checked against the primary sources cited in this report;
+  - (v) a first-pass rating of the 30 explanations against the lifecycle counters (4.6), reviewed and confirmed by the group.
 
 ## 7. Conclusion
 
@@ -233,6 +232,8 @@ Q4 quantization saves 29% of memory and of time without a measurable loss on 300
 
 ## References
 
-1. He, S., Zhu, J., He, P., Lyu, M. R. *Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics.* ISSRE 2023.
+1. Zhu, J., He, S., He, P., Liu, J., Lyu, M. R. *Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics.* ISSRE 2023.
 2. He, P., Zhu, J., Zheng, Z., Lyu, M. R. *Drain: An Online Log Parsing Approach with Fixed Depth Tree.* ICWS 2017.
 3. Xu, W., Huang, L., Fox, A., Patterson, D., Jordan, M. *Detecting Large-Scale System Problems by Mining Console Logs.* SOSP 2009.
+4. Liu, F. T., Ting, K. M., Zhou, Z.-H. *Isolation Forest.* ICDM 2008.
+5. Abdin, M. et al. *Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone.* arXiv:2404.14219, 2024.
