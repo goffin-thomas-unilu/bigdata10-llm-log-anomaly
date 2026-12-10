@@ -203,19 +203,24 @@ wording from an example that does not fit the block (for instance describing 3 s
 
 ## 6. Ethics and limitations
 
-- **Hallucinations.** Explanations can be wrong (wrong replica counts, wording copied from examples). They are
+- **Hallucinations** Explanations can be wrong (wrong replica counts, wording copied from examples). They are
   suggestions to be checked and were rated manually on a sample of 30. Explanations given with a wrong verdict were not rated
   on a development sample the model described a block with 7 stored replicas as complete with 3, which would be rated incorrect.
-- **Privacy.** HDFS_v1 is public and anonymized; IPs, block ids, paths and numbers are still masked before the LLM call
-- **Supervised information.** The prompt hints and the routine-event list come from the labeled training split. The
+- **Privacy** HDFS_v1 is public and anonymized; IPs, block ids, paths and numbers are still masked before the LLM call
+- **Supervised information** The prompt hints and the routine-event list come from the labeled training split. The
   LLM is therefore not a zero-shot detector; the no-hints ablation shows its behaviour without this information
-- **Sample size.** LLM results rest on 300 candidate blocks (82 anomalies), within the 200-500 blocks planned in the
+- **Sample size** LLM results rest on 300 candidate blocks (82 anomalies), within the 200-500 blocks planned in the
   proposal, because of CPU time (about 11-16 s per block). Intervals remain visible (recall 0.75-0.91). The unfiltered
   baseline rests on 100 random blocks and is used only for latency. The ablation without hints uses 100 candidates
-- **Estimates.** Hybrid F1 and the cost per million lines are extrapolations from samples under an assumed hourly price
-- **Generalization.** The prompt and the hints are specific to HDFS_v1 and its labeling; another system needs new statistics
-- **Ties.** Identical count vectors make the candidate set slightly larger than the requested fraction
-- **Hardware.** A single laptop (i5-1235U, 15.7 GB RAM, CPU only); times are specific to it, some runs were very long (~2h)
+- **Estimates** Hybrid F1 and the cost per million lines are extrapolations from samples under an assumed hourly price
+- **Generalization** The prompt and the hints are specific to HDFS_v1 and its labeling; another system needs new statistics
+- **Ties** Identical count vectors make the candidate set slightly larger than the requested fraction
+- **Hardware** A single laptop (i5-1235U, 15.7 GB RAM, CPU only); times are specific to it, some runs were very long (~2h)
+- **Use of AI tools** :  A general-purpose LLM assistant was used for peripheral tasks only:
+  (i) designing the results/ directory layout and writing the scripts that aggregate per-run metrics into results/metrics.csv
+  (ii) writing utility code (masking functions, JSON parsing, CSV aggregation) and debugging Python and Ollama errors
+  (iii) language editing and formatting tables from data provided by the group
+  (iv) explaining concepts (Isolation Forest, quantization levels, Wilson intervals) and looking up command syntax, with all conceptual understanding checked against the primary sources cited in this report
 
 ## 7. Conclusion
 
