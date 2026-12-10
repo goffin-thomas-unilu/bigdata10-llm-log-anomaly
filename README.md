@@ -77,6 +77,7 @@ See `stepbystep.txt` for the full procedure (ablation `--no-hints`, explanation 
 1. Technical implementation - end-to-end pipeline
 2. Scalability and performance - Polars runtime on 10/50/100% of the data
 3. Advanced technique - quantized LLM, Q4 vs Q8
+4. NOT COVERED
 5. Quantifiable impact - F1, runtime and cost against baselines (a) and (b)
 
 Objective 4 (ethics) is partially addressed (PII masking, hallucination check on 30 explanations).
